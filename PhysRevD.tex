@@ -1,0 +1,1561 @@
+\documentclass[10pt,aps,amsmath,amssymb,amsfonts,prd,showkeys,nofootinbib]{revtex4-2}
+%% \documentclass[aps,10pt,prd,notitlepage,twocolumn,superscriptaddress,longbibliography,nofootinbib,floatfix]{revtex4-2}	%% What the ArXiv version used.
+\usepackage[T1]{fontenc}	%% pdflatex: for UTF-8 output support, including diacritics and international characters - the default is 'OT1'
+\usepackage[utf8]{inputenc}	%% pdflatex: for UTF-8 input support, including diacritics and international characters.
+\usepackage{newunicodechar}	%% for mapping Unicode characters to LaTeX commands.
+\usepackage{math-utf8}		%% the custom UTF-8 mappings primarily, but not exclusively, for math mode.
+%% \usepackage{cite}		%% for collating consecutive cites: already handled by revtex.
+\usepackage{hyperref}		%% for \href{URL}{Text}.
+%% \usepackage[linktocpage,breaklinks]{hyperref}
+\usepackage{adjustbox}		%% for \graphicspath.
+\usepackage{booktabs}		%% for tables: \toprule, \omidrule, \midrule, \bottomrule.
+
+%% Roman-scripted words: \arg, \cos, \cot, \exp, \log, \max, \min, \sin are already set.
+\newcommand{\eff}{{\mathrm{eff}}}
+\renewcommand{\Im}{{\mathrm{Im}\,}}
+\newcommand{\inn}{{\mathrm{in}}}
+\newcommand{\exx}{{\mathrm{out}}}
+\renewcommand{\Re}{{\mathrm{Re}\,}}
+\renewcommand{\th}{{\mathrm{th}}}
+
+\begin{document}
+\graphicspath{{Web}}
+
+%% Physical Review D 110 (2) 024042
+%% https://journals.aps.org/prd/abstract/10.1103/PhysRevD.110.024042
+%% American Physical Society
+%% 2024-07-19
+
+%% doi:10.1103/PhysRevD.110.024042
+%% https://link.aps.org/doi/10.1103/PhysRevD.110.024042
+
+%% Reuse & Permissions
+%% It is not necessary to obtain permission to reuse this article or its components as it is available under the terms of the \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International} license.
+%% This license permits unrestricted use, distribution, and reproduction in any medium, provided attribution to the author(s) and the published article's title, journal citation, and DOI are maintained.
+%% Please note that some figures may have been included with permission from other third parties.
+%% It is your responsibility to obtain the proper permission from the rights holder directly for these figures.
+
+\title{Quasinormal modes and their excitation beyond general relativity}
+\author{Hector O. Silva}
+%% https://journals.aps.org/search/field/author/Hector%20O%20Silva
+%% https://orcid.org/0000-0002-0066-9471
+\affiliation{
+	Max Planck Institute for Gravitational Physics (Albert Einstein Institute), D-14476 Potsdam, Germany
+%%	https://ror.org/03sry2h30
+}
+\author{Giovanni Tambalo}
+%% https://journals.aps.org/search/field/author/Giovanni%20Tambalo
+%% https://orcid.org/0000-0002-3421-7967
+\affiliation{
+	Institut für Theoretische Physik, ETH Zürich, 8093 Zürich, Switzerland,
+%%	https://ror.org/05a28rw58
+	Max Planck Institute for Gravitational Physics (Albert Einstein Institute), D-14476 Potsdam, Germany
+%%	https://ror.org/03sry2h30
+}
+\author{Kostas Glampedakis}
+%% https://journals.aps.org/search/field/author/Kostas%20Glampedakis
+%% https://orcid.org/0000-0003-1860-0373
+\affiliation{
+	Departamento de Física, Universidad de Murcia, Murcia, E-30100, Spain,
+%%	https://ror.org/03p3aeb86
+	Theoretical Astrophysics, University of Tübingen, Auf der Morgenstelle 10, D-72076 Tübingen, Germany
+%%	https://ror.org/03a1kwz48
+}
+\author{Kent Yagi}
+%% https://journals.aps.org/search/field/author/Kent%20Yagi
+%% https://orcid.org/0000-0002-0642-5363
+\affiliation{
+	Department of Physics, University of Virginia, Charlottesville, Virginia 22904, USA
+%%	https://ror.org/0153tk833
+}
+\author{Jan Steinhoff}
+%% https://journals.aps.org/search/field/author/Jan%20Steinhoff
+%% https://orcid.org/0000-0002-1614-0214
+\affiliation{
+	Max Planck Institute for Gravitational Physics (Albert Einstein Institute), D-14476 Potsdam, Germany
+%%	https://ror.org/03sry2h30
+}
+\date{2024-07-19 (published)}
+%% Phys. Rev. D \textbf{110}, 024042 – \textbf{Published 19 July, 2024}
+%% \href{https://journals.aps.org/prd/issues/110/2}{Vol. 110, Iss. 2 — 15 July 2024}
+%% DOI: \href{https://doi.org/10.1103/PhysRevD.110.024042}{https://doi.org/10.1103/PhysRevD.110.024042}
+%% Received 19 April 2024
+%% Accepted 11 June 2024
+
+\begin{abstract}
+	The response of black holes to small perturbations is known to be partially described by a superposition of quasinormal modes.
+	Despite their importance to enable strong-field tests of gravity, little to nothing is known about what overtones and quasinormal-mode amplitudes are like for black holes in extensions to general relativity.
+	We take a first step in this direction and study what is arguably the simplest model that allows first-principle calculations to be made: a nonrotating black hole in an effective-field-theory extension of general relativity with cubic-in-curvature terms.
+	Using a phase-amplitude scheme that uses analytical continuation and the Prüfer transformation, we numerically compute, for the first time, the quasinormal overtone frequencies (in this theory) and quasinormal-mode excitation factors (in any theory beyond general relativity).
+	We find that the overtone quasinormal frequencies and their excitation factors are more sensitive than the fundamental mode to the length scale \(l\) introduced by the higher-derivative terms in the effective field theory.
+	We argue that a description of all overtones cannot be made within the regime of validity of the effective field theory, and we conjecture that this is a general feature of any extension to general relativity that introduces a new length scale.
+	We also find that a parametrization of the modifications to the general-relativistic quasinormal frequencies in terms of the ratio between \(l\) and the black hole’s mass is somewhat inadequate, and we propose a better alternative.
+	As an application, we perform a preliminary study of the implications of the breakdown, in the effective field theory, of the equivalence between the quasinormal mode spectra associated to metric perturbations of polar and axial parity of the Schwarzschild black hole in general relativity.
+	We also present a simple justification for the loss of isospectrality.
+\end{abstract}
+
+\keywords{Physics Subject Headings \textit{(PhySH)}}
+
+\maketitle
+
+%% http://link.aps.org/pdf/10.1103/PhysRevD.110.024042
+%% \href{https://journals.aps.org/prd/pdf/10.1103/PhysRevD.110.024042}{PDF}
+%% Phys. Rev. D \textbf{110}, 024042 – \textbf{Published 19 July, 2024}
+%% DOI: https://doi.org/10.1103/PhysRevD.110.024042
+
+This article was reproduced from the \href{https://journals.aps.org/prd/abstract/10.1103/PhysRevD.110.024042}{open access version} of the article and translated back to LaTeX,
+with the aid of the latest version of the \href{https://arxiv.org/abs/2404.11110}{ArXiv version} -- 2025-10-08, 2025-10-17.
+
+§{Introduction}
+\label{s1}
+The study of the response of black holes to external perturbations has a long history that dates back to the seminal work of Regge and Wheeler on the stability of the “Schwarzschild singularity” against linear perturbations in the 1950s \cite{c1}.
+Numerical scattering experiments performed by Vishveshwara \cite{c2} showed that the response in time of the black hole to incident Gaussian wave packets exhibits, after an initial prompt response, a characteristic damped oscillation, i.e., a “ringdown.” The ringdown was also observed in the gravitational-waves signals produced by test particles plunging radially into black holes by Davis \textit{et~al.} \cite{c3,c4,c5} and in stellar collapse by Cunningham, Price and Moncrief \cite{c6,c7}.
+The latter showed that the ringdown has oscillation frequency and damping time in conformity with the quasinormal frequencies of a Schwarzschild black hole calculated by Chandrasekhar and Detweiler \cite{c8}.
+Chandrasekhar and Detweiler also proved a remarkable result: the spectrum of quasinormal modes associated to metric perturbations of axial parity (described by Regge-Wheeler equation \cite{c1}) and polar parity (described by the Zerilli equation \cite{c9,c10}) are the same despite the different forms of these equations.
+The two spectra are said to be isospectral.
+
+It was not until the work of Leaver \cite{c11} in the 1980s, that the relation between the source of disturbance and resulting gravitational-wave signal was studied analytically as an initial-value problem using Green’s functions; see also, e.g., Refs.~\cite{c12,c13,c14,c15,c16,c17,c18}.
+It became understood that the ringdown dominates the black hole’s response, except at very early (the “prompt response”) and very late times (the “tail” \cite{c19}), and that it consists of a superposition of quasinormal modes.
+The amplitude with which each mode contributes to the ringdown is determined by its excitation coefficient, which can be factorized into perturbation independent (termed the “quasinormal-mode excitation factor”) and dependent parts.
+Together, quasinormal modes and their excitation coefficients can be used to construct the quasinormal-mode contribution to the Green’s function which, in turn, can be used to evolve an initial data in time.
+This approach has been used to reproduce the ringdown in the aforementioned cases \cite{c11,c14}.
+
+The quasinormal frequencies of the astrophysically relevant Kerr solution are uniquely determined by the black hole’s mass and spin \cite{c20}.
+The identification of two or more quasinormal frequencies from gravitational waves produced, e.g., in the coalescence of binary black holes \cite{c21,c22,c23,c24}, would enable “direct evidence of black holes with the same certainty as, say, the 21~cm line identifies interstellar hydrogen,” as suggested by Detweiler \cite{c25}.
+If black hole spectroscopy ever reveals a tension between general relativistic predictions and observations, it would be suggestive of new physics beyond general relativity \cite{c26,c27}.
+
+With the advent of gravitational-wave astronomy \cite{c28,c29,c30}, it becomes sensible to attempt to understand the quasinormal mode spectra (and respective excitation) in theories beyond general relativity.
+In general relativity, an \textit{ab~initio} description of the ringdown for the astrophysically relevant case of comparable mass binary-black hole coalescence remains an outstanding open problem.
+However, as exemplified in the foregoing discussion, progress is possible within black hole perturbation theory.
+
+Here we take an initial step in this direction.
+We study the quasinormal mode spectrum and the excitation factors of a nonrotating black hole in an effective field theory (EFT) of general relativity \cite{c31}; see the requirements for the construction of the EFT therein.
+The motivations behind this choice are manifold.
+First, the EFT has only two degrees of freedom, and we avoid unnecessary technical complications introduced by couplings between the metric and extra fields, such as scalars.
+Second, the EFT admits an exact analytical nonrotating black hole solution to which perturbation theory can be applied \cite{c32,c33,c34,c35,c36}.
+Third, previous analysis, that focused only on the lowest damped quasinormal frequencies, showed that isospectrality of perturbations of the Schwarzschild solution \cite{c8} is broken due to the higher-dimension EFT terms \cite{c32,c33,c34}.
+For these reasons, the EFT of general relativity is ideal to address from first principles the following questions, representative of what may be asked in any extension to general relativity,
+
+\begin{itemize}
+▪	\emph{What is the consequence of the breakdown of isospectrality in realistic sources of gravitational radiation?}
+▪	\emph{How sensitive are quasinormal overtone frequencies to corrections to general relativity?}
+\end{itemize}
+
+We give preliminary answers to these questions here.
+
+This work is organized as follows.
+In Sec.~\ref{s2}, we review the EFT of general relativity and the black hole solution we will study.
+In Sec.~\ref{s3}, we present the equations that describe the linear perturbations of this black hole.
+We compare our formulation of the equations with previous literature, and present a simple explanation for the absence of isospectrality in the EFT.
+In Sec.~\ref{s4}, we review a phase-amplitude method, developed by one of us \cite{c37}, that we use to compute the quasinormal frequencies (including overtones) and their respective excitation factors.
+In Sec.~\ref{s5}, we present our numerical results and discuss their regime of validity.
+In Sec.~\ref{s6}, we summarize and discuss our main results.
+We use the mostly plus metric signature and use geometrical units \(c = G = 1\).
+Parenthesis are used to indicate index symmetrization, as in \(T_{(μν)} = (T_{μν} + T_{νμ})/2\).
+
+§{Effective-Field-Theory Of General Relativity}
+\label{s2}
+
+‡{Action and field equations}
+\label{s2a}
+
+The general structure of the action is
+\begin{equation}
+	S = \frac1{16π} ∫𝖽⁴x √{−g} R + \frac1{16π} ∑_{n≥2} l^{2n − 2} S^{(2n)},
+\label{d1}
+\end{equation}
+where \(l\) is a length scale assumed to be small compared to the length scale associated with a black hole of mass \(M\), i.e., \(M ≫ l\), and \(S^{(2n)}\) is the action of the \(n\)th order curvature term which has \(2n\) derivatives of the metric.
+For this reason we will use the terminology “dimension-\(2n\) operator.”
+Notice that only even powers in \(l\) are allowed from dimensional analysis.
+
+One can show that, upon field redefinitions and as long as the EFT construction is built around vacuum GR, that no dimension-four operators exist.
+The first nontrivial contribution occurs at dimension six and, at this order, there are only two operators \cite{c38}.
+The resulting action is
+\begin{align}
+	S	&= \frac1{16π} ∫ 𝖽⁴x √{−g} [R + l⁴ 𝔏],
+\label{d2}
+\end{align}
+where
+\begin{equation}
+	𝔏 = λ_𝖾 {R_{μν}}^{ρσ} {R_{ρσ}}^{δγ} {R_{δγ}}^{μν} + λ_𝗈 {R_{μν}}^{ρσ} {R_{ρσ}}^{δγ} {{˜R}_{δγ}}^{μν},
+\label{d3}
+\end{equation}
+and \({˜R}_{μνρσ} = (1/2) {ε_{μν}}^{αβ} R_{αβρσ}\), where \(ε_{μνρσ}\) is the totally antisymmetric Levi-Civita tensor, \({λ_{𝖾,𝗈}}\) are dimensionless constants associated to the even- (“e”) and odd-parity (“o”) curvature terms, and \(ℓ\) is a length scale.
+
+The field equations of the theory, obtained by varying the action \eqref{d2} with respect to \(g^{μν}\), are
+\begin{equation}
+	𝔈_{αβ} = G_{αβ} + l⁴ 𝔖_{αβ} = 0,
+\label{d4}
+\end{equation}
+where
+\begin{subequations}
+\begin{align}
+	𝔖_{αβ}		&= {P_{(α}}^{ρσγ} R_{β)ρσγ} − ½ g_{αβ} 𝔏 + 2 ∇^σ ∇^ρ P_{(α|σ|β)ρ},\label{d5a}\\
+	P_{αβμν}	&= 3 λ_𝖾 {R_{αβ}}^{ρσ} R_{ρσμν} + \frac32 λ_𝗈 ({R_{αβ}}^{ρσ} {˜R}_{ρσμν} + {R_{αβ}}^{ρσ} {˜R}_{μνρσ}).\label{d5b}
+\end{align}
+\label{d5}
+\end{subequations}
+We will only consider the even-parity operator hereafter, i.e., we set \(λ_𝗈 = 0\).
+For brevity, we will write \(λ_𝖾 = λ\), and assume \(λ\) to be positive.
+\textit{A~priori}, however, \(λ\) can have either sign; see, e.g., Refs.~\cite{c39,c40,c41}.
+We will work to leading order in \(λ\), that is, to \(𝔒(l⁴)\).
+Other aspects of the EFT in the context of gravitational-wave physics are discussed, e.g., in Refs.~\cite{c42,c43,c44,c45,c46,c47} and references therein.
+
+‡{Nonrotating black hole solution}
+\label{s2b}
+
+A nonrotating spherically symmetric black-hole solution of the theory \eqref{d2} was found in Refs.~\cite{c33,c34,c38}.
+The line element is
+\begin{equation}
+	𝖽s² = −N² f 𝖽t² + f^{−1} 𝖽r² + r² 𝖽θ² + r² \sin² θ 𝖽φ²,
+\label{d6}
+\end{equation}
+where the metric functions \(N\) and \(f\) are, respectively,
+\begin{subequations}
+\begin{align}
+	N	&= 1− 108 ϵ \frac{M⁶}{r⁶},\label{d7a}\\
+	f	&= 1 − \frac{2M}r + 216 ϵ ⟬1 − \frac{49}{27} \frac{M}r⟭ \frac{M⁶}{r⁶},\label{d7b}
+\end{align}
+\label{d7}
+\end{subequations}
+and we introduced the dimensionless parameter,
+\begin{equation}
+	ϵ = λ \frac{l⁴}{M⁴},
+\label{d8}
+\end{equation}
+and \(M\) is the Arnowitt-Deser-Misner (ADM) mass of the black hole.
+The event horizon \(r_𝗁\) is located at the largest positive root of \(f\),
+\begin{equation}
+	r_𝗁 = 2M ⟬1 − 5 \frac{ϵ}{16}⟭.
+\label{d9}
+\end{equation}
+The black-hole solution reduces to that of Schwarzschild in the limit \(λ → 0\), i.e., \(ϵ → 0\).
+We note that \(r_𝗁\) can vanish if \(ϵ = 16/5\) which, however, is outside the validity of the EFT, \(ϵ ≪ 01\).
+For the sake of completeness, we derive Eq.~\eqref{d6} in Appendix~\ref{app1}.
+Further, in Appendix~\ref{app2}, we show that the spacetime is of Petrov-type D.
+
+The spacetime as written in Eq.~\eqref{d6} demands some care when \(r\) is approximately \(2M\).
+To see this, take the \(g_{rr}\) metric component,
+\begin{equation}
+	f^{−1} = ⟦1 − \frac{2M}r + ϵ δf(r)⟧^{−1},
+\label{d10}
+\end{equation}
+where we defined
+\begin{equation}
+	δf = 216 \frac{M⁶}{r⁶} ⟬1 − \frac{49}{27} \frac{M}r⟭.
+\label{d11}
+\end{equation}
+As \(r → 2M\), we see that the EFT correction starts dominating over the general-relativistic term.
+This means that the expansion in \(ϵ\) ceases to hold in this limit.
+The same happens for \(g_{tt} = −N² f\).
+
+To resolve this issue we perform a “resummation.”
+The idea is to factor out a multiplicative term \(1 − r_𝗁/r\), thereby recasting either \(N² f\) or \(f\) in the schematic form:
+\begin{equation}
+	z(r) = ⟬1 − \frac{r_𝗁}r⟭ [1 + ϵ δz(r)],\quad	z\textrm{ arbitrary}.
+\label{d12}
+\end{equation}
+
+In this way, we guarantee that \(𝔒(ϵ)\) terms are small for any value of \(r ≥ r_𝗁\).
+We leave the details of this calculation to Appendix~\ref{app3} and quote our final result:
+\begin{subequations}
+\begin{align}
+	N² f	&= ⟬1 − \frac{r_𝗁}r⟭ ⟦1 − ϵ ⟬\frac{5M}{8r} + \frac{5M²}{4r²} + \frac{5M³}{2r³} + \frac{5M⁴}{r⁴} + \frac{10M⁵}{r⁵} + \frac{20M⁶}{r⁶}⟭⟧,\label{d13a}\\
+	f^{−1}	&= ⟬1 − \frac{r_𝗁}r⟭^{−1} ⟦1 + ϵ ⟬\frac{5M}{8r} + \frac{5M²}{4r²} + \frac{5M³}{2r³} + \frac{5M⁴}{r⁴} + \frac{10M⁵}{r⁵} − \frac{196M⁶}{r⁶}⟭⟧.\label{d13b}
+\end{align}
+\label{d13}
+\end{subequations}
+Equations~\eqref{d13a} and \eqref{d13b} are the expressions we will use for the \(g_{tt}\) and \(g_{rr}\) metric components, respectively.
+By construction, both equations have the expected behavior at the event horizon \(r_𝗁\).
+In addition, since to \(𝔒(ϵ)\),
+\begin{equation}
+	N² f = f ≃ 1 − \frac{2M}r + 𝔒(r^{−2}),\quad	\frac{r}M ≫ 1,
+\label{d14}
+\end{equation}
+we have retained the interpretation of \(M\) being the ADM black-hole mass and that the spacetime is asymptotically Minkowski.
+
+§{Black Hole Perturbations}
+\label{s3}
+
+The linear gravitational perturbations of the black-hole solution \eqref{d6} were analyzed in Refs.~\cite{c33,c34}, in the Regge-Wheeler-Zerilli formalism (“metric-perturbation approach”) \cite{c1,c9,c10}, and in Refs.~\cite{c35,c36} in the Newman-Penrose \cite{c48} and Geroch-Held-Penrose \cite{c49} formalisms (“curvature-perturbation approach”).
+See also Refs.~\cite{c50,c51} for related work in the latter approach.
+
+In the metric-perturbation approach, the problem reduces to studying two equations in the frequency domain
+\begin{equation}
+	⟦\frac{𝖽²}{𝖽x²} + \frac{ω²}{c²_𝗌(r)} − V^{(±)}_ℓ(r)⟧ X^{(±)}_{ℓω}(r) = 0,
+\label{d15}
+\end{equation}
+that we now describe in detail.
+The superscript (\({±}\)) is used to denote variables associated to metric perturbations of polar (\(+\)) or axial (\(−\)) parity, which we assume to have harmonic time-dependence \(e^{−𝗂ωt}\), and are labeled by the multipole index \(ℓ ≥ 2\).
+Metric perturbations of polar and axial parities are fully described by a single master function known as the Zerilli \(X^{(+)}\) and Regge-Wheeler \(X^{(−)}\) functions, respectively.\footnote{
+	We verified that in the EFT, as in general relativity, the Zerilli \cite{c9} and Zerilli-Moncrief \cite{c52} functions and the Regge-Wheeler \cite{c1} and Cunningham-Price-Moncrief \cite{c6} functions satisfy the same homogeneous differential equations.
+}
+We also introduced the tortoise coordinate \(x\), defined as
+\begin{equation}
+	\frac{𝖽x}{𝖽r} = \frac1{Nf},
+\label{d16}
+\end{equation}
+and that maps the domain \(r_𝗁 ≤ r < ∞\) to \(−∞ < x < ∞\).
+This is not guaranteed to happen for all values of \(ϵ\).
+As we detail in Appendix~\ref{app4}, the desired mapping holds for \(ϵ ≲ 0.59\).
+Finally, \(V^{(±)}_ℓ\) and \(c²_𝗌\) are the black-hole effective potential and propagation velocity of the perturbations, respectively.
+Let us consider both in turn.
+
+\begin{figure*}[t]
+%% \includegraphics{zerilli_potential.pdf}
+%% \includegraphics{reggewheeler_potential.pdf}
+\includegraphics{0a6757c6-7d78-4692-bce2-2ff7e6e7c852.png}
+\caption{
+	The effective potentials \(V^{(±)}₂\) for perturbations of polar (left panel) and axial (right panel) parity.
+	We vary the parameter \(ϵ = λ l⁴/M⁴\) from zero (general relativity) to 0.05 in increments of \(Δ ϵ = 0.01\).
+	The value of the potential’s peak decreases (increases) for the polar- (axial-) parity potentials with respect to general relativity.
+	The location of the peak shifts in opposite directions, with respect to the case of general relativity: outwardly for polar-parity and inwardly for the axial-parity potential.
+	These changes are bound to the region between the event horizon, pushed to \(x → −∞\), and the location of the potential peak.
+}
+\label{f1}
+\end{figure*}
+
+First, the effective potential can be decomposed in a resummed form as
+\begin{equation}
+	V^{(±)}_ℓ = ⟬1 − \frac{r_𝗁}r⟭ [¯V^{(±)}_ℓ + ϵ δV^{(±)}_ℓ].
+\label{d17}
+\end{equation}
+The bare general-relativity contributions to the potential are the Zerilli \cite{c9} and Regge-Wheeler \cite{c1} potentials, given respectively by
+\begin{subequations}
+\begin{align}
+	¯V^{(+)}_ℓ	&= \frac1{(r Λ_ℓ)²} ⟦2 λ²_ℓ(Λ_ℓ + 1) + \frac{18M²}{r²} ⟬λ_ℓ + \frac{M}r⟭⟧,\label{d18a}\\
+	¯V^{(−)}_ℓ	&= \frac1{r²} ⟦ℓ(ℓ + 1) − \frac{6M}r⟧,\label{d18b}
+\end{align}
+\label{d18}
+\end{subequations}
+where we defined
+\begin{equation}
+	λ_ℓ = \frac{(ℓ + 2)(ℓ − 1)}2,\quad	\textrm{and}\quad	Λ_ℓ = λ_ℓ + \frac{3M}r.
+\label{d19}
+\end{equation}
+The modifications to these potentials originating from the dimension-six operators can be written schematically as
+\begin{subequations}
+\begin{align}
+	δV^{(+)}_ℓ	&= \frac1{(r Λ_ℓ)²} ∑_{i=1}^{10} v^{(+)}_{iℓ}(r) ⟬\frac{M}r⟭ⁱ,\label{d20a}\\
+	δV^{(−)}_ℓ	&= \frac1{r²} ∑_{i=1}^7 v^{(−)}_{iℓ} ⟬\frac{M}r⟭ⁱ.\label{d20b}
+\end{align}
+\label{d20}
+\end{subequations}
+The coefficients \(v^{(+)}_{iℓ}\) contain \(Λ_ℓ\) for \(n > 4\); hence the explicitly stated dependence on \(r\).
+In contrast, \(v^{(−)}_{iℓ}\) is independent of \(r\) for all \(n\).
+All coefficients have powers of \(ℓ\).
+We show the explicit forms of \(v^{(±)}_{iℓ}\) in Appendix~\ref{app5}.
+
+In Fig.~\ref{f1} we show both potentials, Eqs.~\eqref{d18a} and \eqref{d18b}, for \(ℓ = 2\) as functions of the tortoise coordinate \(x\).
+The curves correspond to increasing values of \(ϵ\), from zero (general relativity) to 0.05 in steps of \(Δϵ = 0.01\).
+The EFT corrections are most salient in the region between the event horizon and the location of the potential peak; past the latter the curves become identical to one another.
+
+It is important to note that the potentials are short ranged, i.e., their integral on the domain \(x ∈ (−∞,+∞)\) is finite.
+Indeed, one can verify that
+\begin{equation}
+	∫^{+∞}_{−∞} V^{(±)}_ℓ 𝖽x = \frac1{2M} ⟦2 λ_ℓ + ½ + ϵ ι^{(±)}_ℓ⟧,
+\label{d21}
+\end{equation}
+where \(ι^{(+)}_ℓ ≠ ι^{(−)}_ℓ\) are parity-dependent functions of \(ℓ\).
+In the limit of general relativity, the integrals of the Regge-Wheeler and Zerilli potentials are the same.
+This equality, first noticed by Chandrasekhar and Detweiler \cite{c8} (see also Refs.~\cite{c53,c54}), is a necessary condition to establish the isospectrality of the Regge-Wheeler and Zerilli potentials.
+More precisely, the equality of Eq.~\eqref{d21} is the first of an infinite hierarchy of integral equalities that must be satisfied by a pair of potentials if they are to have the same reflection and transmission coefficients.\footnote{
+	These integrals are formally related to conserved quantities allowed by the Korteweg-de Vries equation \cite{c55}.
+	See Ref.~\cite{c53}, Sec.~4 and its Appendix, for a discussion, and Refs.~\cite{c56,c57} for recent literature.
+}
+That this equality is broken by the EFT corrections already at “zeroth order” in this hierarchy implies the breakdown of isospectrality.
+
+Finally, perturbations of polar and axial parity propagate with a position-dependent velocity
+\begin{align}
+	c²_𝗌	&= 1 − 288 ϵ f \frac{M⁵}{r⁵},\nonumber\\
+		&≃ 1 − 288 ϵ ⟬1 − \frac{r_𝗁}r⟭ \frac{M⁵}{r⁵},
+\label{d22}
+\end{align}
+where in the second line we used the resummed form of \(f\) [cf.~Eq.~\eqref{d13b}] and kept the \(𝔒(ϵ)\) term only.
+We may note that \(c²_𝗌\) is unity at spatial infinity and at the event horizon \(r_𝗁\), while it can be sub- or superluminal outside \(r_𝗁\) depending on the sign of \(ϵ\).
+Reference~\cite{c58} argues that this speed cannot be used to predict time delay (or advance) with respect to general relativity as long as one stays within the regime of validity of the EFT.
+
+Before proceeding, let us compare our Eq.~\eqref{d15} with those found in the literature, particularly in the works by de Rham \textit{et~al.} \cite{c33} and Cano \textit{et~al.} \cite{c34} who, like ourselves, worked in metric perturbation approach.
+In comparison to Ref.~\cite{c33}, our perturbation equations are similar to their Eqs.~(2.23) except that we did a resummation of the effective potentials.
+Likewise, we use the same definition of the tortoise coordinate, though, again, we perform a resummation.
+To compute the quasinormal mode frequencies, Ref.~\cite{c33} recasts their equations in a form that can be mapped into the quasinormal frequency parametrization of Ref.~\cite{c59}.
+In comparison to Ref.~\cite{c34}, our perturbation equations are different both in the choice of the tortoise coordinate [they use a “pseudotortoise coordinate”; see Eq.~\eqref{d41} therein] and in the effective potentials (they do a field redefinition to trade the position-dependent propagation speed \(c²_𝗌\) for a frequency-dependent potential).
+To compute the quasinormal frequencies, Ref.~\cite{c34} did a direct integration of the perturbation equations.\footnote{
+	Implicitly, Ref.~\cite{c33} also does a direct integration of the perturbations equations.
+	The reason is that the theory-agnostic coefficients in Ref.~\cite{c59} are found by direct integration of their parametrized perturbation equation; see Eq.~\eqref{d10} and Sec.~\ref{s3} therein.
+}
+
+Cano \textit{et~al.} \cite{c34} reports an agreement of approximately 1% to 5% of their results with those of de Rham \textit{et~al.} \cite{c33}.
+In another work, Cano \textit{et~al.} \cite{c36} also computed the quasinormal frequencies for rotating black holes using the curvature-perturbation approach and using a small spin expansion \cite{c35}.
+They followed the approach of Ref.~\cite{c50} to compute the quasinormal frequencies, and the results were cross-checked against the direct integration of the modified Teukolsky equation.
+In the nonrotating limit, their results agree with those of Refs.~\cite{c33,c34}.
+Our results will be presented in Sec.~\ref{s5}.
+However, first, let us motivate and explain the phase-amplitude method we will adopt to compute the quasinormal modes and their excitation.
+
+§{Quasinormal Modes And Their Excitation}
+\label{s4}
+
+In this section, we review the “quick and dirty” phase-amplitude method developed by Glampedakis and Andersson \cite{c37} for studying black-hole resonances.
+We will first review some technical difficulties in numerically computing quasinormal modes and how they are overcome in the phase-amplitude approach.
+We will then explain how the quasinormal-mode excitation factors can be determined.
+
+‡{Quasinormal modes}
+\label{s4a}
+
+We are interested in computing the quasinormal modes associated to Eq.~\eqref{d15}.
+Because the effective potentials are short ranged and vanish both at the horizon and at spatial infinity, whereat the propagation speed \(c²_𝗌\) becomes unity, the general physical solution of Eq.~\eqref{d15} has the form
+\begin{equation}
+	X^{(±)}_{ℓω} ≃ ⟪
+		𝖾^{−𝗂ωx}\quad							& x → −∞\\
+		A^{(±),\inn}_{ℓω} 𝖾^{−𝗂ωx} + A^{(±),\exx}_{ℓω} 𝖾^{+𝗂ωx}\quad	& x → +∞
+	⟫,
+\label{d23}
+\end{equation}
+consisting of purely ingoing waves at the event horizon and a mixture of ingoing and outgoing waves at spatial infinity.
+From the ratio between the amplitudes of the ingoing and outgoing waves at spatial infinity, we can define the scattering matrix
+
+\begin{equation}
+	𝔖^{(±)}_{ℓω} = (−1)^{ℓ+1} \frac{A^{(±),\exx}_{ℓω}}{A^{(±),\inn}_{ℓω}} = e^{2𝗂δ^{(±)}_{ℓω}},
+\label{d24}
+\end{equation}
+where \(δ^{(±)}_{ℓω}\) is the phase-shift function.
+Quasinormal modes are solutions defined by having \(A^{(±),\inn}_{ℓω} = 0\), i.e., they are the poles of the scattering matrix \cite{c2}.
+The problem of computing the quasinormal-mode frequencies \(ω_{ℓn}\) hence reduces to a boundary-value problem in which one has to find \(ω_{ℓn}\) such that \({A^{(±),\inn}_{ℓω}}\) vanishes.
+Root-finding algorithms can be used to perform this task.
+In black-hole physics, for each multipole \(ℓ\), there is an infinite number \(n\) of quasinormal frequencies that we sort according to their damping time.
+The index \(n = 0\) is used for quasinormal-mode frequency with longest decay time (the “fundamental mode”) and modes with \(n >0\) are called “overtones.”
+
+A numerical challenge immediately presents itself if one attempts to carry such procedure by numerically integrating the differential equation~\eqref{d15}.
+Since \(ω_{ℓn}\) is complex-valued, we find
+\begin{equation}
+	X^{(±)}_{ℓω} ≃ e^{∓x\Im ω_{ℓn}},\quad	x → ±∞.
+\label{d25}
+\end{equation}
+and because \(\Im ω_{ℓn}\) is negative for stable perturbations, the quasinormal-mode solution diverges as \(x → ±∞\).
+Consequently, in the root-finding process, we must resolve an exponentially decaying from an exponentially growing part of the solution, at large values of \(x\).
+This is even more challenging for overtones which, by definition, have shorter damping times.
+
+‡{The phase-amplitude method}
+\label{s4b}
+
+Reference~\cite{c37} proposed a “quick-and-dirty” method for the calculation of the quasinormal-mode frequencies that combines two ideas.
+First, instead of working with the (possibly rapidly varying) function \(X^{(±)}_{ℓω}\), one works with slowly varying phase functions.
+Second, instead of working on the real axis, one performs an analytical continuation of \(X^{(±)}_{ℓω}\) to complex values of \(x\) and a suitable integration path is chosen in order to balance the exponentially decaying and growing waves of the general solution Eq.~\eqref{d15}.
+Let us see how this works in practice.
+To lighten the notation, we will omit the parity “(\(±\))” and mode “\(ℓω\)” scripts for now.
+
+We start by rewriting Eq.~\eqref{d15} as
+\begin{equation}
+	⟦\frac{𝖽²}{𝖽x²} + Q⟧ X = 0,\quad	Q = \frac{ω²}{c²_𝗌} − V,
+\label{d26}
+\end{equation}
+where \(Q → ω²\) as \(x → ±∞\), and the boundary conditions \eqref{d23} as follows:
+\begin{equation}
+	X ≃ ⟪
+		𝖾^{−𝗂ωx}\quad		& x → −∞\\
+		B \sin(ωx + ζ)\quad	& x → +∞
+	⟫,
+\label{d27}
+\end{equation}
+where \(B\) and \(ζ\) are complex-valued constants.
+Equation~\eqref{d26} admits an exact solution in the form
+\begin{equation}
+	X = e^{∫ P(x′) 𝖽x′},
+\label{d28}
+\end{equation}
+where \(P\) is the \emph{phase function},
+\begin{equation}
+	P = \frac{𝖽\log X}{𝖽x},
+\label{d29}
+\end{equation}
+which, from Eq.~\eqref{d26}, satisfies the Riccati equation\footnote{
+	We may, parenthetically here, remark that the advantage of working with the Riccati equation had already been appreciated by Chandrasekhar and Detweiler \cite{c8}; cf.~pp. 451 therein.
+}
+\begin{equation}
+	\frac{𝖽P}{𝖽x} + P² + Q = 0,
+\label{d30}
+\end{equation}
+and the quasinormal-mode boundary conditions translate into \(P → −𝗂 ω\) as \(x → −∞\).
+
+Instead of working with \(P\) as \(x → ∞\) as well, it is useful to introduce a second phase function, \(˜P\), by means of the \emph{Prüfer transformation} defined as:
+\begin{subequations}
+\begin{align}
+	X		&= B \sin [ωx + ˜P(x)],\label{d31a}\\
+	\frac{𝖽X}{𝖽x}	&= Bω \cos[ωx + ˜P(x)].\label{d31b}
+\end{align}
+\label{d31}
+\end{subequations}
+We can calculate \(𝖽\log X/𝖽x\) with the foregoing equations and find that the phase functions \(P\) and \(˜P\) are related by
+
+\begin{equation}
+	P = ω \cot(ωx + ˜P),
+\label{d32}
+\end{equation}
+with inverse
+\begin{equation}
+	˜P = −ωx + \frac1{2𝗂} \log⟦\frac{𝗂P − ω}{𝗂P + ω}⟧.
+\label{d33}
+\end{equation}
+Note that Eq.~\eqref{d32} explains the absence of a \(𝖽˜P/𝖽x\) term in Eq.~\eqref{d31b}.
+A short calculation shows that the Prüfer phase function satisfies
+\begin{equation}
+	\frac{𝖽˜P}{𝖽x} + ⟬ω − \frac{Q}{ω}⟭ \sin²(ωx + ˜P) = 0.
+\label{d34}
+\end{equation}
+
+From the asymptotic properties of \(Q\) and \(P\), we find from Eqs.~\eqref{d30} and \eqref{d34} that for real \(ω\) and \(ℓ\),
+
+\begin{subequations}
+\begin{align}
+	\frac{𝖽P}{𝖽x}	&≃ 0,\quad	x → −∞\label{d35a}\\
+	\frac{𝖽˜P}{𝖽x}	&≃ 0,\quad	x → +∞\label{d35b}
+\end{align}
+\label{d35}
+\end{subequations}
+That is, \(P\) and \(˜P\) are slowly varying functions as \(x → −∞\) and \(x → ∞\), respectively.\footnote{
+	Equations~\eqref{d30} and \eqref{d34} can be used to compute Regge poles \cite{c37}.
+	Like quasinormal modes, they are poles of the scattering matrix \eqref{d24}, but correspond instead to complex values of \(ℓ\) for a given real-valued \(ω\).
+	Regge poles are important in scattering theory; see, e.g., Refs.~\cite{c60,c61,c62} for applications in black-hole physics.
+}
+It is then suggestive that we should work with \(P\) in the domain \(x ∈ (−∞,x_𝗆]\) and with \(˜P\) in the domain \(x ∈ (x_𝗆,∞)\), where \(x_𝗆\) is a matching point.
+Experience has shown that the computation of the quasinormal frequencies does not depend on the precise value of \(x_𝗆\), as long as we chose it to be near the peak of the effective potential \(V\) \cite{c37}.
+Here we chose \(r_𝗆 = 3M\), the location of the light ring in the Schwarzschild spacetime, which translates to \(x_𝗆 ≃ 1.61M\).
+
+Finally, we can compare Eqs.~\eqref{d31a} and \eqref{d27} to conclude that \(˜P → ζ\) as \(x → ∞\) and, by comparing Eqs.~\eqref{d23} and \eqref{d27}, that
+
+\begin{equation}
+	\frac{A_\inn}{A_\exx} = −e^{−2𝗂ζ}.
+\label{d36}
+\end{equation}
+
+\begin{figure}[t]
+%% input{int_cont.tex}
+\includegraphics[scale=0.5]{bf464467-228c-49ba-8f9e-4f65b343b1a0.png}
+\caption{
+	The integration path \(ℭ\) in the complex \(x\)-plane used for the calculation of the quasinormal modes.
+	The value of \(β_{1,2}\) is the chosen based on the asymptotic behavior of \(Q\) as \(x → ±∞\).
+	In our problem, \(β_{1,2} = −\arg ω\).
+	However, the method can be applied to other situations where this is not the case, such as of perturbations of the Kerr black hole \cite{c37}.
+}
+\label{f2}
+\end{figure}
+
+The second step in the scheme of Ref.~\cite{c37} consists in promoting the tortoise coordinate \(x\) to become complex valued as in, e.g., in the closely related phase-integral approach \cite{c63}.
+Consider the curve \(ℭ\) illustrated in Fig.~\ref{f2},
+\begin{equation}
+	x = x_𝗆 + ρ e^{𝗂β},
+\label{d37}
+\end{equation}
+parametrized by the real parameter \(ρ ∈ (−∞,∞)\) and where \(β\) is a real constant.
+Note that the matching point is at \(ρ = 0\).
+In terms of Eq.~\eqref{d37}, the Prüfer equation~\eqref{d34} becomes
+\begin{equation}
+	\frac{𝖽˜P}{𝖽x} + ⟬ω − \frac{Q}{ω}⟭ \sin²[ω x_𝗆 + ω ρ e^{𝗂β} + ˜P] = 0.
+\label{d38}
+\end{equation}
+
+The crucial step is to now observe that, with a suitable choice of \(β\), we can make the ingoing and outgoing waves as \(x →∞\) to be of comparable asymptotic amplitudes.
+This is achieved by choosing,
+\begin{equation}
+	β = −\arg ω,
+\label{d39}
+\end{equation}
+such that the integration path is parallel to the anti-Stokes lines when \(x →{±∞}\) \cite{c37}.
+Equation~\eqref{d38} becomes
+\begin{equation}
+	\frac{𝖽˜P}{𝖽x} + ⟬ω − \frac{Q}{ω}⟭ \sin²(ω x_𝗆 + |ω| ρ + ˜P) = 0.
+\label{d40}
+\end{equation}
+Note that now the argument term proportional to \(ρ\) is real and hence we eliminated the asymptotic exponential behavior of the amplitude.
+
+We can then rewrite the differential equations~\eqref{d30} and \eqref{d40} for the phase functions with \(ρ\) as an independent variable, and trade \(x\) in favor of \(r\) by means of Eq.~\eqref{d37}.
+We obtain
+\begin{subequations}
+\begin{alignat}{2}
+	&\frac{𝖽P}{𝖽ρ} + 𝖾^{𝗂β} (P² + Q)					&&= 0,\label{d41a}\\
+	&\frac{𝖽˜P}{𝖽ρ} + 𝖾^{𝗂β} ⟬ω − \frac{Q}{ω}⟭ \sin²(ω x_𝗆 + |ω| ρ + ˜P)	&&= 0,\label{d41b}\\
+	&\frac{𝖽r}{𝖽ρ} − 𝖾^{𝗂β} \frac{𝖽r}{𝖽x}					&&= 0,\label{d41c}
+\end{alignat}
+\label{d41}
+\end{subequations}
+where \(𝖽r/𝖽x\) and \(β\) are given by Eqs.~\eqref{d16} and \eqref{d39}, respectively.
+
+Equation~\eqref{d41} constitutes the system of differential equations we need to integrate to compute the quasinormal frequencies.
+The integration procedure can be summarized as follows:
+\begin{enumerate}
+▪	Choose the values of \(ϵ\), \(ℓ\), and \(ω\), and with the latter compute \(β = −\arg ω\).
+	\label{step1}
+▪	Determine the initial condition for \(r\) as \(ρ → −∞\).
+	We found it useful, particularly in the context of the integrations in the next section, to integrate Eq.~\eqref{d41c} from \(ρ_𝗆 = 0\) (at which \(r = 3M\)) backward to, say, \(ρ_{\min} = −50M\).
+	This fixes \(r_{\min} = r(ρ_{\min})\).
+▪	Set the initial condition for \(P\) at \(ρ_{\min}\) using the leading-order Wentzel-Kramers-Brillouin (WKB) formula, that is, \(P_{\min} = −𝗂Q(r_{\min})^{1/2}\).
+▪	Integrate Eqs.~\eqref{d41a} and \eqref{d41c} from \(ρ_{\min}\) to \(ρ_𝗆\), using \(r_{\min}\) and \(P_{\min}\) as initial conditions.
+▪	Calculate \(˜P {(ρ_𝗆)}\) from \(P(ρ_𝗆\)), the result of the previous step, using Eq.~\eqref{d33}.
+▪	Switch to Prüfer phase function, that is, integrate Eqs.~\eqref{d41b} and \eqref{d41c} from \(ρ = ρ_𝗆\) up to \(ρ = ρ_{\max}\).
+	In practice, we often used \(ρ_{\max} ≈ 10⁴ M\).
+	This gives us \(ζ ≃ ˜P(ρ_{\max})\).
+▪	Calculate \(A_\inn/A_\exx\) using Eq.~\eqref{d36}.
+	\label{step7}
+▪	Repeat steps~\ref{step1} to \ref{step7}, updating the value of \(ω\) until the quasinormal-mode boundary condition \(A_\inn = 0\) is satisfied.
+	This is a root-finding problem that we solve using Muller’s method \cite{c64}.
+\end{enumerate}
+
+We implemented the foregoing steps in C++.
+The integration of the differential equations was performed with the Runge-Kutta-Fehlberg (7, 8) method, as implemented in Odeint \cite{c65}, part of the Boost library \cite{c66}.
+Our implementation of Muller’s method follows the pseudocode found in the “Numerical Recipes,” Chapter~9.2 \cite{c67}.
+We will present the numerical results of our quick-and-dirty quasinormal mode frequency computations in Sec.~\ref{s5a}.
+
+‡{The excitation factors}
+\label{s4c}
+
+Having explained how we compute the quasinormal-mode frequencies, we now present how we obtain their \emph{excitation factors}.
+The excitation factors are complex-valued constants that are characteristic of a black-hole spacetime and partially determine the amplitude with which different quasinormal modes are excited given an initial source of disturbance \cite{c11,c14}.
+
+In this context, we are interested in the inhomogeneous version of Eq.~\eqref{d26}
+\begin{equation}
+	⟦\frac{𝖽²}{𝖽x²} + Q⟧ X = s.
+\label{d42}
+\end{equation}
+The source \(s\) can represent, in the Fourier domain, either the initial data of the function \(X\) in a spacelike hypersurface \(t = \textrm{constant}\), or an external source driving the perturbations \(X\), for instance, a particle plunging into the black hole \cite{c10}.
+The Cauchy problem associated to Eq.~\eqref{d42} can be studied using Green’s functions \cite{c68}.
+Leaver \cite{c11}, showed that the contribution from the quasinormal modes to the response in time of \(X\) is given by
+\begin{equation}
+	X(t,r) = −\Re ∑_n [Cₙ 𝖾^{−𝗂ωₙ(t − x)}],
+\label{d43}
+\end{equation}
+where the sum is over all quasinormal frequencies \(ωₙ\) and \(Cₙ\) are the respective quasinormal excitation coefficients.
+The latter can be factorized as
+\begin{equation}
+	Cₙ = Bₙ Iₙ,
+\label{d44}
+\end{equation}
+where \(Iₙ\) is an integral over the source \(s\) and the solution of the homogeneous equation~\eqref{d15} at the quasinormal frequency \(ωₙ\),
+\begin{equation}
+	Iₙ = ∫^∞_{−∞} 𝖽x′\textrm{ }s(x′) \frac{Xₙ(x′)}{A_\exx},
+\label{d45}
+\end{equation}
+and \(Bₙ\) are the source-independent excitation factors
+\begin{equation}
+	Bₙ = \frac{A_\exx}{2 ωₙ} ⟦\frac{𝖽A_\inn}{𝖽ω}⟧^{−1}_{ω=ωₙ} = \frac1{2 ωₙ} \frac{A_\exx}{αₙ},
+\label{d46}
+\end{equation}
+where we approximated \(A_\inn ≃ αₙ (ω − ωₙ)\) in the vicinity of the quasinormal-mode frequency \(ωₙ\).
+Hence, the excitation factors are related to the ingoing- and outgoing-wave amplitudes at spatial infinity at frequencies near \(ωₙ\).
+
+Equation~\eqref{d46} is our main quantity of interest.
+To calculate it, we follow Ref.~\cite{c37} again, which proposed a phase-amplitude based scheme to compute \(Bₙ\); see also Ref.~\cite{c14}.
+This means we must derive a relation between the wave-amplitudes in Eq.~\eqref{d46} and the phase-functions \(P\) and \(˜P\).
+We begin by recalling that the general physical solution of Eq.~\eqref{d26} is an ingoing wave at the event horizon and a mixture of ingoing and outgoing waves at spatial infinity.
+If we were to integrate this solution first from a near-horizon location \(x_{−∞}\) up to a matching point \(x_𝗆\) and from a far-field location \(x_∞\) down to the same \(x_𝗆\), we would express the result of these two integrations as
+\begin{subequations}
+\begin{align}
+	X_𝖫(x_𝗆)	&= e^{φ_{𝖫,−}},\label{d47a}\\
+	X_𝖱(x_𝗆)	&= 𝔄 e^{φ_{𝖱,+}} + 𝔅 e^{φ_{𝖱,−}},\label{d47b}
+\end{align}
+\label{d47}
+\end{subequations}
+where \(𝔄\) and \(𝔅\) are complex amplitudes and the various \(φ\) are integrals over the phases, more precisely,
+
+\begin{equation}
+	φ_{𝖫,−} = ∫^{x_𝗆}_{x_{−∞}} P_{𝖫,−} 𝖽x′,\quad	φ_{𝖱,±} = ∫^{x_𝗆}_{x_∞} P_{𝖱,±} 𝖽x′.
+\label{d48}
+\end{equation}
+In these expressions, we introduced the subscripts L (R) to indicate a function to the left (right) of the matching point \(x_𝗆\), and \(+\) (\(−\)) to indicate the ingoing (outgoing) wave phase.
+The condition for Eq.~\eqref{d47} to be a solution of Eq.~\eqref{d26} is that the logarithmic derivatives of \(X_𝖫\) and \(X_𝖱\) are continuous at \(x_𝗆\):
+\begin{equation}
+	P_{𝖫,−} = \frac{P_{𝖱,+} + (𝔅/𝔄) P_{𝖱,−} \exp(φ_{𝖱,−} − φ_{𝖱,+})}{1 + (𝔅/𝔄) \exp(φ_{𝖱,−} − φ_{𝖱,+})},
+\label{d49}
+\end{equation}
+which we solve for \(𝔅/𝔄\),
+\begin{equation}
+	\frac{𝔅}{𝔄} = \frac{P_{𝖱,+} − P_{𝖫,−}}{P_{𝖫,−} − P_{𝖱,−}} \exp(φ_{𝖱,−} − φ_{𝖱,+}).
+\label{d50}
+\end{equation}
+This is the first step of the derivation.
+The next step consists of finding a relation between \(𝔄\) and \(𝔅\) with the amplitudes \(A_\inn\) and \(A_\exx\); cf.~Eq.~\eqref{d23}.
+By doing so, as detailed in Ref.~\cite{c37}, we can rewrite Eq.~\eqref{d50} as
+\begin{equation}
+	\frac{A_\inn}{A_\exx} = \frac{P_{𝖱,+} − P_{𝖫,−}}{P_{𝖫,−} − P_{𝖱,−}} 𝖾^Φ,
+\label{d51}
+\end{equation}
+where we defined
+\begin{equation}
+	Φ = 2𝗂ω x_∞ + φ_{𝖱,+} − φ_{𝖱,−} − 2𝗂 ∫^∞_{x_∞} \frac{Q − ω²}{Q^{1/2} + ω} 𝖽x′.
+\label{d52}
+\end{equation}
+The final step is to take a derivative of Eq.~\eqref{d51} with respect to the frequency \(ω\) and evaluate the result at the quasinormal mode frequency \(ωₙ\) using that (i) \(P_{𝖱,+}\) is equal to \(P_{𝖫,−}\) at \(ω = ωₙ\) (this is nothing but the “resonant condition” for the quasinormal mode \cite{c8}) and (ii) the linear approximation \(A_\inn ≃ αₙ(ω − ωₙ)\).
+By doing so, we obtain
+\begin{equation}
+	\frac{αₙ}{A_\exx} = \frac{Ω_{𝖱,+} − Ω_{𝖫,−}}{P_{𝖫,−} − P_{𝖱,−}} 𝖾^{Φₙ},\quad	Ω_{{𝖱/𝖫},±} = \frac{𝖽P_{{𝖱/𝖫},±}}{𝖽ω},
+\label{d53}
+\end{equation}
+which is our final result \cite{c37}.
+We reiterate that all quantities in Eq.~\eqref{d53} are evaluated at \(x = x_𝗆\) [i.e., \(ρ = ρ_𝗆\); see Eq.~\eqref{d37}] and \(ω = ωₙ\).
+Once we have determined the value of \(αₙ/A_\exx\), we use Eq.~\eqref{d46} to calculate the excitation factor \(Bₙ\) of the quasinormal mode frequency \(ωₙ\).
+
+How do we calculate the various terms entering Eqs.~\eqref{d53} and \eqref{d52}?
+From these equations we identify two terms that are independent on the phase functions, namely
+\begin{equation}
+	2𝗂ωₙ x_∞,\quad	\textrm{and}\quad	ℑ = −2𝗂 ∫^∞_{x_∞} \frac{Q − ω²ₙ}{Q^{1/2} + ωₙ} 𝖽x′.
+\label{d54}
+\end{equation}
+The former is a constant, while the latter can be integrated analytically by first expanding the integrand in powers of \(1/x ≈ 1/r\) (since \(|x/r_𝗁| ≫ 1\)) and then integrating term by term.
+The integral is convergent in our case, for which \(Q ≃ ω²\) and \(𝖽Q/𝖽x ≃ 0\) as \(x → ∞\).
+We find:
+\begin{equation}
+	ℑ = −\frac{𝗂}{2ω} ⟦u_∞ \left.\frac{𝖽²Q}{𝖽u²}❘_{u=0} + \frac{u²_∞}6 \left.\frac{𝖽³Q}{𝖽u³}❘_{u=0} + …⟧,
+\label{d55}
+\end{equation}
+where \(u = 1/x\).
+
+For the remaining terms, it is convenient to separate our discussion into quantities that are determined between \(x ∈ [x_{−∞},x_𝗆]\) and \(x ∈ (x_𝗆,x_∞]\).
+Because we must evaluate the phase functions at a quasinormal frequency, it is useful to use the analytical continuation and the
+Prüfer transformation introduced in Sec.~\ref{s4b}.
+By doing so, we can write down two systems of first-order differential equations.
+Specifically, for \(x ∈ [x_{−∞},x_𝗆]\), we need to integrate three equations
+\begin{subequations}
+\begin{alignat}{2}
+	&\frac{𝖽P_{𝖫,−}}{𝖽ρ} + 𝖾^{𝗂β} (P²_{𝖫,−} + Q)				&&= 0,\label{d56a}\\
+	&\frac{𝖽 Ω_{𝖫,−}}{𝖽ρ} + 𝖾^{𝗂β} ⟦2 P_{𝖫,−} Ω_{𝖫,−} + \frac{𝖽Q}{𝖽ω}⟧	&&= 0,\label{d56b}\\
+	&\frac{𝖽r}{𝖽ρ} − 𝖾^{𝗂β} \frac{𝖽r}{𝖽x}					&&= 0,\label{d56c}
+\end{alignat}
+\label{d56}
+\end{subequations}
+with initial conditions at \(ρ = ρ_{\min}\) given by
+\begin{equation}
+	P_{𝖫,−} = 𝗂Q^{1/2},\quad	\textrm{and}\quad	Ω_{𝖫,−} = −\frac1{2P_{𝖫,−}} \frac{𝖽Q}{𝖽ω}.
+\label{d57}
+\end{equation}
+For \(x ∈ (x_𝗆,x_∞]\), we need to integrate six equations
+\begin{subequations}
+\begin{alignat}{2}
+	&\frac{𝖽{˜P}_{𝖱,±}}{𝖽ρ} + 𝖾^{𝗂β} ⟬ω − \frac{Q}{ω}⟭ \sin² ({˜P}_{𝖱,±} + |ω| ρ + ω x_𝗆)	&&= 0,\label{d58a}\\
+	&\frac{𝖽φ_{𝖱,±}}{𝖽ρ} − 𝖾^{𝗂β} ω \cot(ωx + {˜P}_{𝖱,±})					&&= 0,\label{d58b}\\
+	&\frac{𝖽Ω_{𝖱,+}}{𝖽ρ} + 𝖾^{𝗂β} ⟦2 Ω_{𝖱,+} ω \cot(ωx + {˜P}_{𝖱,+}) + \frac{𝖽Q}{𝖽ω}⟧	&&= 0,\label{d58c}\\
+	&\frac{𝖽r}{𝖽ρ} − 𝖾^{𝗂β} \frac{𝖽r}{𝖽x}							&&= 0.\label{d58d}
+\end{alignat}
+\label{d58}
+\end{subequations}
+The initial conditions for \(φ_{𝖱,±}\) and \(Ω_{𝖱,+}\) at \(ρ = ρ_{\max}\) are
+\begin{equation}
+	φ_{𝖱,±} = 0,\quad	\textrm{and}\quad	Ω_{𝖱,+} = −\frac1{2 P_{𝖱,+}} \frac{𝖽Q}{𝖽ω},
+\label{d59}
+\end{equation}
+and to determine the initial condition for \(˜P_{𝖱,±}\), we first use the WKB formula \(P_{𝖱,±} = ±𝗂Q^{1/2}\) and then substitute the result in Eq.~\eqref{d33}.
+In our case \(𝖽Q/𝖽ω = 2ωc^{−2}_𝗌\).
+
+Equations~\eqref{d56} and \eqref{d58} constitute the two systems of differential equations we need to integrate to compute the quasinormal-mode excitation factors.
+The integration procedure can be summarized as follows:
+\begin{enumerate}
+▪	Choose the values of \(ϵ\), \(ℓ\), and \emph{quasinormal mode frequency} \(ωₙ\), and with the latter compute \(β = −\arg ωₙ\).
+▪	Determine the initial conditions for \(r\) as \(ρ → ±∞\).
+	We integrate Eq.~\eqref{d41c} from \(ρ_𝗆 = 0\) backward (forward) to, say, \(ρ_{\min} = −40M\) (\(ρ_{\max} = 2×10⁴ M\)).
+	This fixes \(r_{\min} = r(ρ_{\min})\) and \(r_{\max} = r(ρ_{\max})\).
+▪	Determine the other initial conditions for the dependent variables in the two integration domains, that is, at \(ρ_{\min}\) and \(ρ_{\max}\).
+▪	Integrate the system of equations~\eqref{d56} and \eqref{d58} from \(ρ_{\min}\) to \(ρ_𝗆\) and from \(ρ_{\max}\) to \(ρ_𝗆\), respectively.
+▪	Calculate \(P_{𝖱,±}(ρ_𝗆)\) from \(˜P_{𝖱,±}(ρ_𝗆)\) using Eq.~\eqref{d32}.
+▪	Compute \(αₙ/A_\exx\) using Eqs.~\eqref{d52} and \eqref{d53}, and, finally, the excitation factor \(Bₙ\) using Eq.~\eqref{d46}.
+\end{enumerate}
+We implemented the foregoing steps in C++, adopting the same integration library as in our calculation of the quasinormal mode frequencies.
+We will present our results for the quasinormal-mode excitation factors in Sec.~\ref{s5b}.
+
+§{Numerical Results}
+\label{s5}
+
+‡{The quasinormal mode spectrum}
+\label{s5a}
+
+⁋{Comparison with the literature}
+\label{s5a1}
+
+Our calculation of the quasinormal-mode frequencies was validated in two ways.
+First, in the limit of general relativity, we compared our results against the well-known values for a Schwarzschild black hole, finding excellent agreement.
+Computation wise, we found that it was necessary to shift the matching point closer to the event horizon to accurately calculate the overtone frequencies.
+Above a certain overtone number, typically \(n ≳4\), it becomes increasingly challenging to locate the quasinormal mode in the root-finding process.
+The reason is that the simple integration path \eqref{d37} fails to approximate the more complex integration path necessary for determining high overtone quasinormal frequencies; see Refs.~\cite{c63,c69}.
+For this reason, we quote results up to \(n = 3\).
+
+\begin{figure}[t]
+%% \includegraphics{rel_change_l2n0.pdf}
+\includegraphics[scale=0.75]{11ee14da-4670-484f-bb29-5c7f620567a1.png}
+\caption{
+	The fundamental polar and axial quasinormal mode frequencies, normalized with respect to their Schwarzschild values, as functions of \(ϵ = λ l⁴/M⁴\).
+	The top panel shows the real part of frequencies, while the bottom panel their imaginary part.
+	The markers distinguish curves corresponding to modes of polar (\(+\)) and axial (\(−\)) parities.
+	The dashed lines are the linear fits by Cano \textit{et~al.} \cite{c36}.
+	Both calculations agree remarkably well despite using two different forms of the perturbations equations to which different numerical techniques were applied to compute the quasinormal mode frequencies.
+}
+\label{f3}
+\end{figure}
+
+As an example, for the fundamental and third overtone quadrupole quasinormal frequencies we obtain
+\begin{subequations}
+\begin{align}
+	M ω^{(+)}_{20}	&= 0.37367169 − 0.088962318 𝗂,\label{d60a}\\
+	M ω^{(−)}_{20}	&= 0.37367169 − 0.088962321 𝗂,\label{d60b}
+\end{align}
+\label{d60}
+\end{subequations}
+and
+\begin{subequations}
+\begin{align}
+	M ω^{(+)}_{23}	&= 0.25150495 − 0.70514814 𝗂,\label{d61a}\\
+	M ω^{(−)}_{23}	&= 0.25150496 − 0.70514818 𝗂,\label{d61b}
+\end{align}
+\label{d61}
+\end{subequations}
+respectively.
+By isospectrality, we expect \(ω^{(+)}_{ℓn} = ω^{(−)}_{ℓn}\), and, indeed, the phase-amplitude method yields quasinormal frequencies that differ from one another by \(𝔒(10^{−6})\) or better.
+In addition, we compared our results against those of the \texttt{qnm} package \cite{c70} that uses the continued-fraction method of Refs.~\cite{c20,c71}, and gives:
+\begin{subequations}
+\begin{align}
+	M ω^{(±)}_{20}	&= 0.37367168 − 0.088962316 𝗂,\label{d62a}\\
+	M ω^{(±)}_{23}	&= 0.25150496 − 0.70514820 𝗂.\label{d62b}
+\end{align}
+\label{d62}
+\end{subequations}
+We find relative errors of \(𝔒(10^{−6})\) that are largest for the highest overtone, \(n = 3\), for the reason explained earlier.
+After having computed the general-relativistic quasinormal frequencies to good accuracy, we varied the EFT parameter \(ϵ\) in constant steps of \(Δϵ = 0.001\) and scanned the domain \(ϵ ∈ [0,0.05]\).
+In Figs.~\ref{f3} and \ref{f4}, we use markers to indicate values of \(ϵ\) in increments of \(10 × Δϵ = 0.01\) to “guide the eye.”
+
+\begin{figure*}[ht]
+%% \includegraphics{rel_change_l2.pdf}
+\includegraphics[scale=0.75]{f42abb44-d87a-4e4f-91c5-e755747f6b41.png}
+\caption{
+	The quadrupolar polar- and axial-parity quasinormal frequencies, normalized with respect to their Schwarzschild values, as functions of \(ϵ = λ l⁴/M⁴\).
+	The left and right columns correspond to quasinormal modes of polar and axial parities, respectively, whereas the top and bottom panels show the real and imaginary parts.
+	The line styles indicate different overtone numbers \(n\).
+	We see that the deviations from the general-relativistic values can become nonmonotonic as we increase the value of \(ϵ\).
+	We also find that the curves become nonlinear for smaller values of \(ϵ\) the higher the overtone number \(n\).
+}
+\label{f4}
+\end{figure*}
+
+In Fig.~\ref{f3} we show the real and imaginary parts of the fundamental quadrupolar quasinormal frequency as a function of \(ϵ\) and normalized with respect to its value in general relativity, i.e.,
+\[
+	δ\Re ω^{(±)}_{ℓn}(ϵ) = \frac{\Re ω^{(±)}_{ℓn}(ϵ)}{\Re ω^{(±)}_{ℓn}(0)},\quad	δ\Im ω^{(±)}_{ℓn}(ϵ) = \frac{\Im ω^{(±)}_{ℓn}(ϵ)}{\Im ω^{(±)}_{ℓn}(0)}.
+\]
+The top and bottom panels show our results for these two quantities, respectively.
+The solid curves are the results of our phase-amplitude calculation.
+We use the markers to distinguish the curves corresponding to quasinormal modes of polar (\(+\)) and axial (\(−\)) parities, which are no longer the same.
+We also show, with the dashed curves, the fits obtained in Ref.~\cite{c36}; cf.~Table~III therein.
+These fits are a linear approximation to the behavior of \(ω^{(±)}_{20}\) with respect to \(ϵ\), which does become nonlinear as \(ϵ\) growth; cf.~Ref.~\cite{c34}, Fig.~\ref{f1}.
+The same behavior can be seen here.
+In addition, our results are in excellent agreement with the linear fits of Ref.~\cite{c36} for \(ϵ ≲ 0.03\) and across the whole \(ϵ\) range for \(δ\Re ω^{(+)}_{20}\) and \(δ\Im ω^{(−)}_{20}\).
+The agreement is quite remarkable considering that we do not integrate the same set of perturbations equations and that we use different numerical techniques to compute the quasinormal modes; recall Sec.~\ref{s3}.
+We find a similar level of agreement for the fundamental \(ℓ = 3\) quasinormal mode frequency.
+As a consequence, our numerical results are also in agreement with those of de Rham \textit{et~al.} \cite{c33}.
+
+We also briefly studied the case where \(ϵ\) is negative.
+For sufficiently small values of \(|ϵ|\), we would expect that the deviations from the quasinormal frequencies in general relativity to be equal in magnitude, but with an opposite sign relative to the case where \(ϵ\) is positive.
+We found that this was indeed the case for \(ω^{(±)}_{20}\).
+
+⁋{Overtones and the limits of the effective field theory}
+\label{s5a2}
+
+\begin{figure*}[t]
+\includegraphics[scale=0.9375]{1e8a2d56-9ec0-439f-b97d-2582b2386934.png}
+%% \includegraphics{qnm_spectrum_eft_wide.pdf}
+\caption{
+	The spectrum of quasinormal modes \(ω^{(±)}_{ℓn}\) in the complex plane in the range \(ϵ ∈ [{0,0.05}]\).
+	The circles mark the location of the general-relativity (“GR”) quasinormal mode frequencies, that are coincident for axial and polar modes.
+	A nonzero value of the EFT parameter \(ϵ\) breaks this symmetry, and axial- and polar-parity frequencies flow along the blue and orange colored lines, respectively, as we increase \(ϵ\).
+	The larger the overtone number \(n\), the farther away the quasinormal frequencies, at fixed multipole number \(ℓ\), with respect to the fundamental mode, \(n = 0\).
+}
+\label{f5}
+\end{figure*}
+
+With confidence built on the applicability of the phase-amplitude approach to our problem and on our numerical code, we now investigate, for the first time, the dependence of the overtones as a function of \(ϵ\).
+
+In Fig.~\ref{f4} we show \(ω^{(±)}_{2n}\) as a function of \(ϵ\).
+Panels on the left and right columns show the polar (\(+\)) and axial (\(−\)) quasinormal frequencies, respectively.
+We show their real and imaginary parts (normalized with respect to their values in general relativity) in the top and bottom rows, respectively.
+Different line styles represent different overtone numbers \(n\) as indicated in the legend in the top-left panel.
+We observe that as the overtone number \(n\) increases, the smaller the range of \(ϵ\) at which the scaling is linear.
+Moreover the curves do not necessarily behave monotonically with respect to \(ϵ\).
+This can best be seen for the \(n = 3\) axial-parity quasinormal-mode frequency.
+These conclusions are shared among the overtones associated to \(ℓ = 2\), 3 and 4.
+The emerging picture has two facets:
+(i) \emph{overtones are more sensitive to the EFT corrections than the fundamental mode},
+and
+(ii) \emph{the maximum value of} \(ϵ\) \emph{above which the linear approximation breaks down depends on} \(ℓ\) \emph{and} \(n\).
+
+In order to discuss the behavior of the quasinormal-mode frequencies, we first describe the regime of applicability of the EFT of gravity.
+As already mentioned, the EFT corrections can be computed in powers of \(ϵ\), with the EFT breaking down once \(ϵ ≃ ϵ_\th\) where \(ϵ_\th\) is a threshold value of order 1.
+This is the statement that the black-hole curvature radius has to be larger than the scale \(l\).
+Moreover, one also needs the frequency of perturbations not too large.
+At fixed \(ℓ\), increasing \(n\) corresponds in increasing the proper frequency \(f_{ℓn}\) of the quasinormal modes.
+The quantity \(f_{ℓn}\) can be identified with the real part of \(ω_{ℓn}/(2π)\) only if \(\Re ω_{ℓn} ≫ \Im ω_{ℓn}\).
+Typically this is not the case for the Schwarzschild quasinormal modes and, following Ref.~\cite{c72}, one has to make the following identification in order to have a monotonically increasing spectrum of proper frequencies
+
+\begin{equation}
+	f_{ℓn} = (2π)^{−1} [\Re ω²_{ℓn} + \Im ω²_{ℓn}]^{1/2}.
+\label{d63}
+\end{equation}
+Then, at fixed \(ϵ\), an overtone with proper frequency \(f_{ℓn}\) can be described within the EFT provided that \cite{c73}
+\begin{equation}
+	ϵ_f = λ(l f_{ℓn})⁴ = ϵ(M f_{ℓn})⁴ ≪ ϵ^{−1}.
+\label{d64}
+\end{equation}
+The condition above is the statement that the covariant contraction \(k^μ κ_μ ≪ l^{−2}\), where \(k^μ\) and \(κ^μ\) are respectively the typical four-momenta of the gravitational perturbations and of the black hole background.
+The latter can be defined as the normalized covariant derivative of the Kretschmann scalar \cite{c73}.
+
+After these considerations, let us discuss the behavior we find for the quasinormal modes.
+Our results show a growing impact of the EFT corrections on \(ω_{ℓn}\) as \(n\) increases at a fixed multipole \(ℓ\); see the “bird’s-eye view” shown in Fig.~\ref{f5}.
+Reasoning in terms of Eq.~\eqref{d63} offers a qualitative explanation for this behavior.
+Overtones correspond to high-frequency waves and consequently probe deeper the effective potential which is fixed by \(ϵ\) and \(ℓ\).
+As a consequence, overtones are more sensitive to changes to the effective potential that occur near the black-hole horizon, which is the case in our problem—recall Fig.~\ref{f1}.
+Complementary, let us also remark that this behavior is a general feature of perturbation theory when the correction to the potential comes from regions far from the potential peak, or the potential minimum in the bound-problem case.
+An example in quantum mechanics is given by a harmonic oscillator potential \(V(x) ∝ x²\) in the presence of a small anharmonicity (going as, e.g., \(δV(x) ∝ x⁴\)).
+At first order in perturbation theory, the corrections to the \(n\)th eigenenergy grow as \(n\) to some given power (see for example Ref.~\cite{c74}).
+In our case, the EFT corrections grow toward the horizon while the peak of the unperturbed potential is approximately at the light ring and we therefore expect a similar behavior.
+
+The nonlinear behavior above a certain \(ϵ_{\max}\) of the quasinormal frequencies sets an upper limit on the linear description of our problem, and indicates that higher powers of \(ϵ\) are necessary to describe the regime for \(ϵ ≳ ϵ_{\max}\).
+This means that we either need to go to second order in perturbation theory (our perturbations equations are linear in the metric perturbations and in \(ϵ\)) or that we need to include higher-order operators in our starting action \eqref{d1}.
+At second order in perturbation theory the second-order quasinormal frequencies are a sum of first-order quasinormal frequencies \cite{c75,c76}; see, e.g., Refs.~\cite{c77,c78,c79,c80,c81,c82,c83} for further details.
+As a consequence, we expect the second-order quasinormal frequencies to also scale with \(ϵ\) in the EFT.
+Assuming that all the dimensionless factors entering in the higher-dimension operators of the EFT are numbers of order one, which is technically natural \cite{c31}, then the effects from dimension-eight operators would be of order \(ϵ^{3/2}\).
+Hence, they would be the dominant contribution to the quasinormal frequencies in the nonlinear regime of \(ϵ\).
+
+\begin{figure}[ht]
+%% \includegraphics{vals_epsilon_f_even_odd.pdf}
+\includegraphics[scale=0.5]{c9dd75a5-b63a-4861-b9c9-7a5cd76a1b63.png}
+\caption{
+	Values of \(ϵ^{1/4}_f\) at which a given quasinormal frequency deviates by more than 20\% from its linear fit in \(ϵ\).
+	Polar (\(+\)) and axial (\(−\)) quasinormal modes are shown on the left and right panels, respectively.
+	Notice that the values of \(ϵ^{1/4}_f\) in the tables vary only by a factor of two between different modes.
+}
+\label{f6}
+\end{figure}
+
+From these results and considerations, we find that the onset of the nonlinear behavior in the quasinormal-mode frequencies is best characterized in terms of the parameter \(ϵ_f\), rather than \(ϵ\).
+In Fig.~\ref{f6} we show, for each \(ℓ\) and \(n\), the value of \(ϵ^{1/4}_f\) at which nonlinear corrections start appearing.
+More specifically, we first evaluate the value of \(ϵ\) at which \(ω^{(±)}_{ℓn}\) deviates from its linear fit by more than 20\%.
+This gives us values of \(ϵ_{\max}\) and \(ω^{(±)}_{ℓn,\max} = ω^{(±)}_{ℓn}(ϵ_{\max})\) associated to this mode \emph{and} threshold value.
+For instance, for \(ω^{(±)}_{20}\) we find \(ϵ_{\max} > 0.05\), hence all values of \(ϵ\) considered by us are interpreted to be within the linearized regime according to this criteria.
+In this case, we take for \(ω^{(±)}_{ℓn,\max}\) the value of \(ω^{(±)}_{ℓn}\) at \(ϵ = 0.05\).
+However, in general, this is not what happens for other values of \(ℓ\) and \(n\).
+Then, with the values of \(ϵ_{\max}\) and \(ω^{(±)}_{ℓn,\max}\) in hand, we can compute the respective value of \(ϵ_f\) using Eq.~\eqref{d64}.
+The values obtained are below one, meaning that the onset of nonlinearities appears below the breaking of the EFT, as one would expect.
+
+\begin{figure}[t]
+%% \includegraphics{spectrum_soft_uv.pdf}
+\includegraphics[scale=0.5]{f42e856a-22b7-4eb6-8a64-0b4a4d0d4c7c.png}
+\label{f7}
+\caption{
+	Schematic representation of the quadrupolar quasinormal proper frequencies \(f_{2n}\) for even (blue) and odd (orange) parities, as functions of \(ϵ\) and the regions of validity of the EFT calculation.
+	For small \(ϵ\), deviations from the GR values are approximately linear.
+	The onset of nonlinearities in the corrections is represented by the gray dashed line (NL): above this line one needs to include higher-order contributions in \(ϵ\).
+	When \(ϵ ≳ ϵ_\th ∼ 𝔒(1)\) (green-shaded area) or \(ϵ_f ≳ ϵ_{f\th} ∼ ϵ^{−1}\) (purple-shaded area) the EFT description breaks down and one has to resort to its UV completion to make predictions; see the discussion around Eq.~\eqref{d64}.
+	Under the assumption of a soft UV completion, the corrections to the quasinormal frequencies are expected to saturate, as illustrated with the dashed lines.
+}
+\end{figure}
+
+As mentioned above, for values of both \(ϵ\) and \(ϵ_f\) close to unity the EFT description inevitably breaks down: it is not enough to include higher-order operators and any prediction can only be made with an ultraviolet (UV) completion of the EFT.
+As explained in Ref.~\cite{c31}, assuming a \emph{soft UV completion}, the corrections to the quasinormal-mode frequencies (and other observable quantities) are expected to saturate after the breaking of the EFT.
+In Fig.~\ref{f7} we give a schematic representation of the behavior of \(f_{ℓn}\) in this scenario; see also Fig.~1 of Ref.~\cite{c42} and related discussion therein.
+
+At this point it is clear that the condition in Eq.~\eqref{d64} is necessarily violated for sufficiently large \(n\), given a value of \(ϵ\).
+In other words the EFT \emph{cannot describe all overtones}.
+Using the asymptotic behavior of the Schwarzschild quasinormal frequencies in general relativity we can get a good estimate for this maximum value of \(n\), that we call \(n_{\max}\).
+The spectrum at large \(n\) is independent on \(ℓ\) and is given by
+\begin{equation}
+	M ω_{ℓn} ≃ (8π)^{−1} \log 3 − 𝗂 \frac{n + 1/2}4,\quad	\textrm{as }n → ∞.
+\label{d65}
+\end{equation}
+See Refs.~\cite{c69,c84} for numerical studies in this limit and Refs.~\cite{c85,c86,c87,c88} for the posterior analytical derivations of this result.
+Using this expression, Eqs.~\eqref{d63} and \eqref{d64}, and imposing the latter as an equality, we readily obtain
+\begin{equation}
+	n_{\max} ≃ \frac{8π}{√ϵ} − ½ + 𝔒(√ϵ).
+\label{d66}
+\end{equation}
+The value we obtained is quite large even for \(ϵ\) close to unity, \(n_{\max} ∼ 𝔒(25)\).
+Corrections not captured by the EFT are bound to appear below, or at most at, \(n_{\max}\).
+
+‡{The quasinormal-mode excitation factors}
+\label{s5b}
+
+⁋{Code validation and comparison with the literature in the limit of general relativity}
+\label{s5b1}
+
+To our knowledge this is the first time that quasinormal-mode excitation factors have been computed for black-hole solutions in a theory that is not general relativity.
+To validate our numerical results in the limit of general relativity we performed two tests.
+
+First, in general relativity, the excitation factors of polar and axial quasinormal modes are related as
+\begin{equation}
+	B^{(+)}_{ℓn} = \frac{2 λ_ℓ(λ_ℓ + 1) + 6𝗂M ω_{ℓn}}{2 λ_ℓ(λ_ℓ + 1) − 6𝗂M ω_{ℓn}} B^{(−)}_{ℓn},
+\label{d67}
+\end{equation}
+as shown by Leaver \cite{c11}.
+This relation follows from two identities relating the transmission and reflection coefficients of the Zerilli and Regge-Wheeler functions found by Chandrasekhar and Detweiler \cite{c8}.
+We note that despite sharing the same quasinormal mode spectra, the Zerilli and Regge-Wheeler modes have different excitation factors.
+As a consistency check of our code, we verified that our numerical calculations of \(B^{(±)}_{ℓn}\) satisfy Eq.~\eqref{d67} with a mean error of approximately \(𝔒(10^{−5})\) across the \(ℓn\)-parameter space we studied.
+This error decreases by one order of magnitude if we exclude the \(n = 3\) overtones.
+
+As a second test, we compared our values of \(B^{(±)}_{ℓn}\) with those obtained by Zhang, Berti, and Cardoso \cite{c18} (see Table~II therein), who employed the formalism of Mano, Suzuki, and Takasugi \cite{c89,c90,c91}.
+This scheme is based on a matched asymptotic expansion between a Coulomb-series expansion near spatial infinity and a series expansion involving hypergeometric functions near the event horizon.
+Reassuringly, we find excellent agreement between our phase-amplitude-based calculation and those of Ref.~\cite{c18}.
+For example, for the excitation factors of the fundamental quadrupole quasinormal frequencies we have
+\begin{subequations}
+\begin{align}
+	B^{(+)}_{20}	&= 0.120928 + 0.0706657 𝗂,\label{d68a}\\
+	B^{(+)}_{20}	&= 0.120923 + 0.0706696 𝗂,\label{d68b}
+\end{align}
+\label{d68}
+\end{subequations}
+for the polar-parity mode and
+\begin{subequations}
+\begin{align}
+	B^{(−)}_{20}	&= 0.126902 + 0.0203152 𝗂,\label{d69a}\\
+	B^{(−)}_{20}	&= 0.126902 + 0.0203152 𝗂,\label{d69b}
+\end{align}
+\label{d69}
+\end{subequations}
+for the axial-parity mode.
+In each of the two foregoing equations the second line is taken from Ref.~\cite{c18}, Table~II.
+
+\begin{table*}
+\begin{tabular}{c c c c c}
+\toprule
+	\(B^{(+)}_{ℓn}\)	& \(ϵ(×10^{−2})\)	& \(ℓ = 2\)			& \(ℓ = 3\)			& \(ℓ = 4\)\\
+\midrule
+				& 0			& \(0.120928 + 0.0706657 𝗂\)	& \(−0.0889688 −0.0611773 𝗂\)	& \(0.0621245 + 0.069099 𝗂\)\\
+	\(n = 0\)		& 1			& \(0.117708 + 0.0672479 𝗂\)	& \(−0.087801 − 0.0568295 𝗂\)	& \(0.0628948 + 0.0644908 𝗂\)\\
+				& 2			& \(0.11423 + 0.0639308 𝗂\)	& \(−0.0863858 − 0.052448 6 𝗂\)	& \(0.0634276 + 0.0597634 𝗂\)\\
+\midrule
+				& 0			& \(0.158645 − 0.253326 𝗂\)	& \(−0.191931 + 0.264798 𝗂\)	& \(0.279718 − 0.24183 𝗂\)\\
+	\(n = 1\)		& 1			& \(0.164761 − 0.235166 𝗂\)	& \(−0.183766 + 0.246502 𝗂\)	& \(0.259492 − 0.229203 𝗂\)\\
+				& 2			& \(0.171749 − 0.217066 𝗂\)	& \(−0.176498 + 0.227387 𝗂\)	& \(0.239777 − 0.215239 𝗂\)\\
+\midrule
+				& 0			& \(−0.298938 − 0.0711347 𝗂\)	& \(0.43677 + 0.20459 𝗂\)	& \(−0.543165 − 0.478076 𝗂\)\\
+	\(n = 2\)		& 1			& \(−0.298122 − 0.115973 𝗂\)	& \(0.394863 + 0.230675 𝗂\)	& \(−0.478737 − 0.464904 𝗂\)\\
+				& 2			& \(−0.297456 − 0.16154 𝗂\)	& \(0.353727 + 0.258994 𝗂\)	& \(−0.413138 − 0.455013 𝗂\)\\
+\midrule
+				& 0			& \(0.11382 + 0.204126 𝗂\)	& \(−0.000943158 − 0.476399 𝗂\)	& \(−0.374548 + 0.859556 𝗂\)\\
+	\(n = 3\)		& 1			& \(0.0959369 + 0.280675 𝗂\)	& \(0.0877723 − 0.47838 𝗂\)	& \(−0.456808 + 0.756741 𝗂\)\\
+				& 2			& \(0.076331 + 0.367397 𝗂\)	& \(0.177021 − 0.481374 𝗂\)	& \(−0.542232 + 0.6564 𝗂\)\\
+\toprule
+	\(B^{(−)}_{ℓn}\)	& \(ϵ(×10^{−2})\)	& \(ℓ = 2\)			& \(ℓ = 3\)			& \(ℓ = 4\)\\
+\midrule
+				& 0			& \(0.126902 + 0.0203152 𝗂\)	& \(−0.0938897 − 0.0491928 𝗂\)	& \(0.0653479 + 0.0652391 𝗂\)\\
+	\(n = 0\)		& 1			& \(0.130744 + 0.0222580 𝗂\)	& \(−0.095795 − 0.0519542 𝗂\)	& \(0.0659238 + 0.0680835 𝗂\)\\
+				& 2			& \(0.134644 + 0.0251759 𝗂\)	& \(−0.097599 − 0.0548384 𝗂\)	& \(0.0664031 + 0.0709206 𝗂\)\\
+\midrule
+				& 0			& \(0.0476827 − 0.223755 𝗂\)	& \(−0.151135 + 0.269749 𝗂\)	& \(0.261488 − 0.251524 𝗂\)\\
+	\(n = 1\)		& 1			& \(0.0389361 − 0.242548 𝗂\)	& \(−0.154331 + 0.289785 𝗂\)	& \(0.274625 − 0.268574 𝗂\)\\
+				& 2			& \(0.0330242 − 0.262936 𝗂\)	& \(−0.159411 + 0.309949 𝗂\)	& \(0.289045 − 0.284968 𝗂\)\\
+\midrule
+				& 0			& \(−0.190283 + 0.0157516 𝗂\)	& \(0.415029 + 0.141039 𝗂\)	& \(−0.549216 − 0.435328 𝗂\)\\
+	\(n = 2\)		& 1			& \(−0.199520 + 0.0607662 𝗂\)	& \(0.458619 + 0.108671 𝗂\)	& \(−0.619525 − 0.434249 𝗂\)\\
+				& 2			& \(−0.219544 + 0.0942148 𝗂\)	& \(0.506304 + 0.0827037 𝗂\)	& \(−0.69088 − 0.439270 𝗂\)\\
+\midrule
+				& 0			& \(0.0808586 + 0.0796019 𝗂\)	& \(−0.0434027 − 0.412748 𝗂\)	& \(−0.316922 + 0.837911 𝗂\)\\
+	\(n = 3\)		& 1			& \(0.130958 + 0.0353271 𝗂\)	& \(−0.138089 − 0.418874 𝗂\)	& \(−0.217410 + 0.944489 𝗂\)\\
+				& 2			& \(0.173338 + 0.0240910 𝗂\)	& \(−0.220413 − 0.444001 𝗂\)	& \(−0.131563 + 1.05946 𝗂\)\\
+\bottomrule
+\end{tabular}
+\caption{
+	Quasinormal-mode excitation factors of the Zerilli and Regge-Wheeler functions for a selection of multipoles \(ℓ\) overtones \(n\) numbers and \(ϵ = λ l⁴/M⁴ = 0\), 0.01 and 0.02.
+	Our results in the limit of general relativity, \(ϵ = 0\), are in excellent agreement with the calculations of Ref.~\cite{c18}.
+}
+\label{t1}
+\end{table*}
+
+⁋{Effective-field-theory corrections to the excitation coefficients}
+\label{s5b2}
+
+As we observed for the quasinormal-modes frequencies, we also find that the associated excitation factors vary more with respect to their values in general relativity, as functions of \(ϵ\), for the overtones.
+As an example, we show in Fig.~\ref{f8} the trajectories in the complex plane of the quadrupolar quasinormal mode excitation factors as we increase \(ϵ\) from zero (circles) to 0.05.
+Solid and dashed lines correspond to the excitation factors of the quasinormal modes of polar and axial parities, respectively.
+Pairs of curves belonging to the same overtone number \(n\) are indicated by the labels.
+We found the same qualitative behavior for higher multipoles \(ℓ\).
+We present some sample values of the excitation factors in Table~\ref{t1}.
+
+\begin{figure}[t]
+%% \includegraphics{exc_fac_l2.pdf}
+\includegraphics[scale=0.5]{755464bb-d462-4bbc-8a9a-b8c8a9d5d7bc.png}
+\label{f8}
+\caption{
+	Quadrupolar quasinormal mode excitation factors \(B^{(±)}_{2n}\) in the range \(ϵ ∈ [{0,0.05}]\).
+	The circles mark the limit of general relativity.
+	Solid and dashed lines correspond to the excitation factors of the quasinormal modes of polar and axial parities, respectively.
+	The labels indicate the pairs of curves that are associated to each overtone number \(n\).
+	We see that the excitation factors move farther away from their general-relativistic values the larger the overtone number.
+	The same behavior occurs for the higher multipoles \(ℓ\) we studied.
+}
+\end{figure}
+
+\begin{figure}[b]
+%% \includegraphics{heff_l2_n0.pdf}
+\includegraphics[scale=0.5]{7381c08c-30d5-468d-98af-e7ad2847f118.png}
+\caption{
+	The effective quasinormal mode amplitude for the fundamental quadrupolar quasinormal modes of axial (\(−\)) and polar (\(+\)) parities as a functions of \(ϵ = λ l⁴/M⁴\).
+	For \(ϵ ≲ 0.012\), the amplitude is largest for the for polar quasinormal mode.
+	A crossover occurs around \(ϵ ≈ 0.012\), above which the amplitude of the axial quasinormal mode becomes larger.
+}
+\label{f9}
+\end{figure}
+
+⁋{The effective quasinormal mode amplitude}
+\label{s5b3}
+
+As an application of the calculations presented in this section, we perform a preliminary analysis of the gravitational wave amplitude associated with the polar and axial quasinormal modes.
+In practice this is done by introducing an “effective” amplitude related to the magnitude of the Green’s function used in the solution of the radial perturbation equations for a given set of initial data; see, e.g., Ref.~\cite{c16}.
+The relevant part of the Green’s function is the one describing the quasinormal mode ringdown signal and is given by \(h = A_\exx(ωₙ)/αₙ\) for each individual mode \(ωₙ\).
+The effective amplitude is then \(h_\eff = √N h\), where \(N = √{\Re ωₙ/\Im ωₙ}\) is the number of cycles in the ringdown signal; this obviously assumes a weakly damped mode.
+Therefore, the effective signal amplitude of each polar and axial quasinormal mode \(ω_{ℓn}\) is given by
+\begin{equation}
+	h^{(±),\eff}_{ℓn} = 2 ⟦\frac{\Re ω^{(±)}_{ℓn}}{\Im ω^{(±)}_{ℓn}}⟧^½ ω^{(±)}_{ℓn} B^{(±)}_{ℓn},
+\label{d70}
+\end{equation}
+that we can compute with the numerical data obtained in the previous section.
+
+In Fig.~\ref{f9} we show the effective amplitudes of the fundamental quasinormal modes of polar (solid line) and axial (dashed line) parities as functions of \(ϵ\).
+We see that the “polar-wave amplitude” dominates over its axial counterpart for \(ϵ ≲ 0.012\), above which the axial mode dominates.
+This suggests that \emph{at least for some initial data} (see the “asymptotic approximation” of Ref.~\cite{c92}) that the dominant contribution to the gravitational-wave ringdown amplitude comes from the polar perturbations conditional, naturally, also on the cutoff \(ϵ_{\max}\) for the onset on nonlinearities.
+
+The dependence on this statement on the initial data (or source of perturbation) can be seen from source-dependent term in the quasinormal-mode excitation amplitude \eqref{d45}.
+As an extreme example, it suffices to recall that \(I^{(−)}ₙ\) vanishes for a test particle radially infalling into a Schwarzschild black hole even if \(B^{(−)}ₙ\) is nonzero.
+Therefore, quasinormal modes of axial parity are not excited in this situation.
+Nonetheless, we note that previous works in general relativity for plunging test particles \cite{c93} and in the close-limit approximation \cite{c94} do find that the amplitude associated to perturbations of polar parity to be larger than those of axial parity.
+We conjecture that this will also be the case in the EFT studied here.
+
+§{Conclusions And Outlook}
+\label{s6}
+
+Motivated by a dearth of understanding about the quasinormal spectrum and about how these quasinormal modes are excited in extensions to general relativity, we reexamined and extended previous literature on perturbations of nonrotating black holes in an EFT of general relativity.
+Using a “quick and dirty” phase-amplitude method \cite{c37}, we computed both the first quasinormal-frequency overtones and the quasinormal-mode excitation factors.
+We found that the overtone frequencies (and their respective excitation factors) are more sensitive than the fundamental quasinormal modes to the length scale \(l\) introduced by the higher-derivative operators in the EFT.
+We interpreted these results from an EFT perspective, and identified the domain of validity of the EFT description; see Fig.~\ref{f7}.
+We also suggested the existence of an upper bound on the overtone number \(n\), above which a UV completion of the EFT becomes necessary to fully characterize the black hole’s quasinormal mode spectrum.
+In addition, we presented a simple explanation for the inequivalence between the spectra of quasinormal modes of polar and axial parities in the EFT.
+
+Let us put our findings in perspective.
+In Sec.~\ref{s5} we argued that the overtones can be interpreted as high-frequency perturbations \cite{c72}, and hence they probe the structure of the black-hole effective potential region near the horizon.
+This is the region of spacetime where the EFT corrections are most significant; this is unsurprising given that the EFT introduces higher powers of the curvature that become relevant near the horizon.
+Following this reasoning, it is not unreasonable to conjecture that this \emph{sensitivity of the overtones to new length scales would also be seen in other theories that involve higher-curvature corrections to general relativity, including those that introduce couplings to extra degrees of freedom.}\footnote{
+	While this paper was being completed, a preprint presented the same reasoning \cite{c95}.
+}
+
+It is also tempting to interpret our results in terms of an instability of the quasinormal-mode spectrum induced by the higher-derivative operators in the EFT.
+In the language of Jaramillo \textit{et~al.} \cite{c96}, this would correspond to an instability of the overtones; see, e.g., Refs.~\cite{c15,c97,c98} for earlier related works.
+Confirmation of this interpretation would require an analysis of the quasinormal pseudospectrum associated to Eq.~\eqref{d15} following, e.g., Ref.~\cite{c96}.
+If confirmed, it would suggest that the \emph{instability of the overtones is a general expectation from an EFT perspective}.
+It would then be interesting to understand how this ties with our conclusion that one cannot describe the quasinormal-mode spectrum past a certain overtone number without invoking the UV completion of the EFT.
+
+Our calculation of the quasinormal-mode excitation factors and the observation that those associated to overtone are \emph{also} sensitive to the near-horizon modifications induced by the EFT has implications to the signatures of these corrections in gravitational-wave observations.
+We presented a first, but limited, analysis focusing on the implications of isospectrality breaking in Sec.~\ref{s5} (see Fig.~\ref{f9}), but more work is evidently needed \cite{c99}.
+
+§*{Acknowledgements}
+We thank Karim van Aelst, Alessandra Buonanno, Pablo A. Cano, Kyriakos Destounis, M.~V.~S. Saketh, Jun Zhang, and Helvi Witek for discussions.
+Some of our calculations were done with the \emph{Mathematica} packages {\sc xPert}~\cite{c100} and {\sc Invar}~\cite{c101,c102}, parts of the {\sc xAct/xTensor} suite~\cite{c103,c104}.
+This work makes use of the Black Hole Perturbation Toolkit~\cite{c105}, in particular the \texttt{qnm} package~\cite{c70}.
+H.~O.~S. acknowledges funding from the Deutsche Forschungsgemeinschaft (DFG)—Project No.~386119226.
+K.~G. acknowledges support from research grant No.~PID2020–1149GB-I00 of the Spanish Ministerio de Ciencia e Innovación.
+K.~Y. acknowledges support from NSF Grants No.~PHY-2207349, No.~PHY-2309066, No.~PHYS-2339969, and the Owens Family Foundation.
+
+\appendix
+
+§{Derivation Of The Black Hole Solution}
+\label{app1}
+
+To obtain the black-hole spacetime described by the line element \eqref{d6}, we solve the field equations~\eqref{d4} perturbatively in \(ϵ\).
+To do so, we take \(N\) and \(f\) to be deformations away from their Schwarzschild expressions:
+\begin{subequations}
+\begin{align}
+	f	&= 1 − \frac{2¯M}r + ϵ δf,\label{da1a}\\
+	N	&= 1 + ϵ δN,\label{da1b}
+\end{align}
+\label{da1}
+\end{subequations}
+where \(¯M\) is a positive constant, \(ϵ = λ l⁴/¯M⁴\), and \(δf\) and \(δN\) are functions of \(r\).
+From the \(t t\) and \(r r\) components of field equations, we find that \(δN\) and \(δf\) obey the decoupled first-order differential equations:
+\begin{subequations}
+\begin{align}
+	⟬\frac{𝖽}{𝖽r} + \frac1{r}⟭ δf	&= \frac{1080}{r} \frac{¯M⁶}{r⁶} − \frac{2352}{r} \frac{¯M⁷}{r⁷},\label{da2a}\\
+	\frac{𝖽(δN)}{𝖽r}		&= \frac{648}{r} \frac{¯M⁶}{r⁶}.\label{da2b}
+\end{align}
+\label{da2}
+\end{subequations}
+The solutions of these equations are
+\begin{subequations}
+\begin{align}
+	δf	&= \frac{c₁}r + \frac{216 ¯M⁶}{r⁶} − \frac{392 ¯M⁷}{r⁷},\label{da3a}\\
+	δN	&= c₂ − \frac{108 ¯M⁶}{r⁶},\label{da3b}
+\end{align}
+\label{da3}
+\end{subequations}
+where \(c₁\) and \(c₂\) are integration constants.
+They can be fixed by examining the far-field expansion of \(g_{tt} = {−N² f}\),
+\begin{equation}
+	−g_{tt} ≃ 1 + 2ϵc₂ − \frac{2¯M − ϵ(c₁ − 4¯Mc₂)}r.
+\label{da4}
+\end{equation}
+We can then set \(c₂ = 0\), as it amounts to a shift in the time coordinate \(t\).
+From the \(r^{−1}\) term, we identify the ADM mass of the spacetime to be
+\begin{equation}
+	M = ¯M − ϵ \frac{c₁}2.
+\label{da5}
+\end{equation}
+Hence, the bare mass \(¯M\) is renormalized by the dimension-six operators in the action.
+We now solve Eq.~\eqref{da5} for \(¯M\), noticing that \(ϵ = λ l⁴/¯M⁴ = λ l⁴/M⁴\) to \(𝔒(ϵ)\).
+The result is \(¯M = M + ϵ c₁/2\), which substituted together with \(c₂ = 0\) in Eqs.~\eqref{da3} and \eqref{da1}, results in Eq.~\eqref{dd7} to \(𝔒(ϵ)\).
+
+§{The Petrov Classification Of The Black Hole Solution}
+\label{app2}
+
+The Petrov type of a spacetime can be identified by constructing a null tetrad \(l^μ\), \(n^μ\), \(m^μ\) and its complex conjugate \(¯m^μ\) and computing the Newman-Penrose scalars.
+The tetrad satisfies the normalization \({l^μ n_μ} = −1\), \({m^μ ¯m_μ} = 1\) with all the other contractions set to vanish.
+In this Appendix, we follow Refs.~\cite{c106,c107} to determine the Petrov type of the black hole solution given by Eqs.~\eqref{d6} and \eqref{d13}.
+
+When the spacetime is algebraically special (having at least one degenerate principal null direction), the following condition is satisfied
+\begin{equation}
+	I³ = 27 J²,
+\label{db1}
+\end{equation}
+where
+\begin{alignat}{3}
+	&I	&&= ½ {˜C}_{αβγδ} {˜C}^{αβγδ}			&&= 3 Ψ²₂ − 4 Ψ₁ Ψ₃ + Ψ₄ Ψ₀,\label{db2}\\
+	&J	&&= −⅙ {˜C}_{αβγδ} {{˜C}^{γδ}}_{μν} {˜C}^{μναβ}	&&= −Ψ³₂ + 2 Ψ₁ Ψ₃ Ψ₂ + Ψ₀ Ψ₄ Ψ₂ − Ψ₄ Ψ²₁ − Ψ₀ Ψ²₃,\label{db3}
+\end{alignat}
+where we defined
+\begin{equation}
+	{˜C}_{αβγδ} = ¼ ⟬C_{αβγδ} + \frac{i}2 ε_{αβμν} {C^{μν}}_{γδ}⟭,
+\label{db4}
+\end{equation}
+for a Weyl tensor \(C_{αβγδ}\), Levi-Civita tensor \(ε_{αβμν}\), and where \(Ψᵢ\) are the Newman-Penrose Weyl scalars with the only restriction of \(Ψ₄ ≠ 0\):
+\allowdisplaybreaks
+\begin{subequations}
+\begin{align}
+	Ψ₀	&= C_{αβγδ} l^α m^β l^γ m^δ,\label{db5a}\\
+	Ψ₁	&= C_{αβγδ} l^α n^β l^γ m^δ,\label{db5b}\\
+	Ψ₂	&= C_{αβγδ} l^α m^β ¯m^γ n^δ,\label{db5c}\\
+	Ψ₃	&= C_{αβγδ} l^α n^β ¯m^γ n^δ,\label{db5d}\\
+	Ψ₄	&= C_{αβγδ} n^α ¯m^β n^γ ¯m^δ.\label{db5e}
+\end{align}
+\label{db5}
+\end{subequations}
+In particular, \(I\) and \(J\) are nonvanishing for Petrov type D (and II).
+
+To further determine the Petrov type, we study the following relations that are invariant under a tetrad rotation and hold for type D (and III):
+\begin{equation}
+	K = 0,\quad	N − 9 L² = 0,
+\label{db6}
+\end{equation}
+where
+\begin{subequations}
+\begin{align}
+	K	&= Ψ₁ Ψ²₄ − 3 Ψ₄ Ψ₃ Ψ₂ + 2 Ψ³₃,\label{db7a}\\
+	L	&= Ψ₂ Ψ₄ − Ψ²₃,\label{db7b}\\
+	N	&= Ψ³₄ Ψ₀ − 4 Ψ²₄ Ψ₁ Ψ₃ + 6 Ψ₄ Ψ₂ Ψ²₃ − 3 Ψ⁴₃.\label{db7c}
+\end{align}
+\label{db7}
+\end{subequations}
+To summarize, the spacetime is type D if Eqs.~\eqref{db1} and \eqref{db6} are satisfied for nonvanishing \(I\) and \(J\).
+
+Let us now apply the above formulation to the black hole solution described by Eqs.~\eqref{d6} and \eqref{d13}.
+One of the simplest null tetrad is found as
+\allowdisplaybreaks
+\begin{widetext}
+\begin{subequations}
+\begin{align}
+	l^μ	&= ⟦\frac{r}{r − r_𝗁}, 1 − ⅝ \frac{M}r ϵ ⟬1 + \frac{2M}r + \frac{4M²}{r²} + \frac{8M³}{r³} + \frac{16M⁴}{r⁴} − \frac{704}5 \frac{M⁵}{r⁵}⟭,0,0⟧ + 𝔒(ϵ²),\label{db8a}\\
+	n^μ	&= ⟦\frac{3r − r_𝗁}{2(r − r_𝗁)} + \frac5{16} \frac{M}r ϵ ⟬1 + \frac{2M}r + \frac{4M²}{r²} + \frac{8M³}{r³} + \frac{16M⁴}{r⁴} + \frac{32M⁵}{r⁵}⟭\right.,\nonumber\\
+		& \left.\frac{r + r_𝗁}{2r} − ⅝ \frac{M}r ϵ ⟬1 + \frac{2M}r + \frac{4M²}{r²} + \frac{8M³}{r³} + \frac{16M⁴}{r⁴} − \frac{272}5 \frac{M⁵}{r⁵} − \frac{864}5 \frac{M⁶}{r⁶}⟭, \frac{√2}r, 0⟧ + 𝔒(ϵ²),\label{db8b}\\
+	m^μ	&= ⟦\frac{r}{r − r_𝗁}, 1− ⅝ \frac{M}r ϵ ⟬1 + \frac{2M}r + \frac{4M²}{r²} + \frac{8M³}{r³} + \frac{16M⁴}{r⁴} − \frac{704}5 \frac{M⁵}{r⁵}⟭, \frac1{√2 r}, \frac{𝗂}{√2 r \sin θ}⟧ + 𝔒(ϵ²).\label{db8c}
+\end{align}
+\label{db8}
+\end{subequations}
+\end{widetext}
+Here, at \(𝔒(ε)\), we substituted \(r_𝗁 = 2M\) to simplify the expressions.
+We checked that the Petrov type of the black hole does not change even if we leave \(r_𝗁\) arbitrary.
+Then, using Eqs.~\eqref{db5} and \eqref{db8}, we find that \(Ψᵢ\) are given by
+\allowdisplaybreaks
+\begin{subequations}
+\begin{align}
+	Ψ₀	&= Ψ₁ = 𝔒(ϵ²),\label{db9a}\\
+	Ψ₂	&= \frac{r_𝗁}{2r³} + \frac{5M}{16r³} ϵ ⟬1 − \frac{2304M⁵}{5r⁵} + \frac{960M⁶}{r⁶}⟭ + 𝔒(ϵ²),\label{db9b}\\
+	Ψ₃	&= 3 Ψ₂,\quad	Ψ₄ = 6 Ψ₂.\label{db9c}
+\end{align}
+\label{db9}
+\end{subequations}
+We can now obtain the Petrov type of the black hole.
+First, the Weyl scalar invariants \(I\) and \(J\) are given by
+\begin{subequations}
+\begin{align}
+	I	&= \frac{3{r_𝗁}²}{4r⁶} + \frac{15M²}{8r⁶} ϵ ⟬1 − \frac{2304M⁵}{5r⁵} + \frac{960M⁶}{r⁶}⟭ + 𝔒(ϵ²),\label{db10a}\\
+	J	&= −\frac{{r_𝗁}³}{8r⁹} − \frac{15M³}{16r⁹} ϵ ⟬1 − \frac{2304M⁵}{5r⁵} + \frac{960M⁶}{r⁶}⟭ + 𝔒(ϵ²),\label{db10b}
+\end{align}
+\label{db10}
+\end{subequations}
+which leads to
+\begin{equation}
+	I³ − 27 J² = 𝔒(ϵ²).
+\label{db11}
+\end{equation}
+Second, \(K\), \(L\), and \(N\) are given by
+\begin{subequations}
+\begin{align}
+	K	&= 𝔒(ϵ²),\label{db12a}\\
+	L	&= −\frac{3{r_𝗁}²}{4r⁶} − \frac{15M²}{8r⁶} ϵ ⟬1 − \frac{2304M⁵}{5r⁵} + \frac{960M⁶}{r⁶}⟭ + 𝔒(ϵ²),\label{db12b}\\
+	N	&= \frac{81{r_𝗁}⁴}{16r^{12}} + \frac{405M⁴}{4r^{12}} ϵ ⟬1 − \frac{2304M⁵}{5r⁵} + \frac{960M⁶}{r⁶}⟭ + 𝔒(ϵ²),\label{db12c}
+\end{align}
+\label{db12}
+\end{subequations}
+which leads to
+\begin{equation}
+	N − 9 L² = 𝔒(ϵ²).
+\label{db13}
+\end{equation}
+Thus, to the order we worked on, \(I\) and \(J\) are nonvanishing and Eqs.~\eqref{db1} and \eqref{db6} are satisfied, so the spacetime is of Petrov type D.
+
+§{Derivation Of Eq.~\eqref{d13}}
+\label{app3}
+
+Let us derive Eq.~\eqref{d13b} first.
+We start by adding and subtracting \(r_𝗁/r\) to Eq.~\eqref{d10} and collect the terms as,
+\begin{equation}
+	f^{−1} = ⟦1 − \frac{r_𝗁}r + ⟬\frac{r_𝗁 − 2M}r + ϵ δf⟭⟧^{−1}.
+\label{dc1}
+\end{equation}
+From Eq.~\eqref{d9} we see that \(r_𝗁 − 2M\) is of order \(ϵ\)
+\begin{equation}
+	r_𝗁 − 2M = ϵ δr_𝗁 = −⅝ ϵ M.
+\label{dc2}
+\end{equation}
+We can then rewrite Eq.~\eqref{dc1}, by factoring out \(1 − r_𝗁/r\):
+
+\begingroup
+\begin{align}
+	f^{−1}	&= ⟬1 − \frac{r_𝗁}r⟭^{−1} ⟦1 + ϵ \frac{δr_𝗁/r + δf}{1 − r_𝗁/r}⟧^{−1},\nonumber\\
+		&≃ ⟬1 − \frac{r_𝗁}r⟭^{−1} ⟦1 − ϵ \frac{δr_𝗁/r + δf}{1 − 2M/r}⟧,
+\label{dc3}
+\end{align}
+\endgroup
+where we replaced \(r_𝗁/r\) by its \(𝔒(ϵ⁰)\) value in the second line.
+We now use the explicit forms of \(δr_𝗁\) and \(δf\), given in Eqs.~\eqref{d11} and \eqref{dc2}, to find
+\begin{align}
+	f^{−1}	&= ⟬1 − \frac{r_𝗁}r⟭^{−1} ⟦1 − ϵ ⟬1 − \frac{2M}r⟭^{−1} ⟬− ⅝ \frac{M}r + \frac{216M⁶}{r⁶} − \frac{392M⁷}{r⁷}⟭⟧.
+\label{dc4}
+\end{align}
+Although not evident, the term proportional to \(ϵ\) inside the square brackets is regular at \(r = 2M\), with value \(−3/2\).
+To see this explicitly, we use the factorization
+\begin{equation}
+	−⅝ \frac{M}r + \frac{216M⁶}{r⁶} − \frac{392M⁷}{r⁷} = −⟬1 − \frac{2M}r⟭ ⟬⅝ \frac{M}r + \frac54 \frac{M²}{r²} + \frac52 \frac{M³}{r³} + \frac{5M⁴}{r⁴} + \frac{10M⁵}{r⁵} − \frac{196M⁶}{r⁶}⟭.
+\label{dc5}
+\end{equation}
+Using this result, we obtain Eq.~\eqref{d13b}.
+Equation~\eqref{d13a} is derived in the same manner.
+We find
+\begin{align}
+	N² f	&= ⟬1 − \frac{r_𝗁}r⟭ ⟦1 + 2 ϵ δN + ϵ \frac{δr_𝗁/r + δf}{1 − 2M/r}⟧,\nonumber\\
+		&= ⟬1 − \frac{r_𝗁}r⟭ ⟦1 − ϵ ⟬⅝ \frac{M}r + \frac54 \frac{M²}{r²} + \frac52 \frac{M³}{r³} + \frac{5M⁴}{r⁴} + \frac{10M⁵}{r⁵} + \frac{20M⁶}{r⁶}⟭⟧,
+\label{dc6}
+\end{align}
+where we used \(δN = −108M⁶/r⁶\).
+
+§{The Tortoise Coordinate}
+\label{app4}
+
+In this Appendix, we analyze in detail the properties of the tortoise coordinate \(x\), defined in Eq.~\eqref{d16},
+\[
+	\frac{𝖽x}{𝖽r} = \frac1{Nf}.
+\]
+We use the resummation recipe introduced in Sec.~\ref{s2b} and detailed in Appendix~\ref{app3} to rewrite Eq.~\eqref{d16} as
+\begin{align}
+	\frac{𝖽x}{𝖽r}	&= ⟬1 − \frac{r_𝗁}r⟭^{−1} ⟦1 + ϵ ⟬⅝ \frac{M}r + \frac54 \frac{M²}{r²} + \frac5{52} \frac{M³}{r³} + \frac{5M⁴}{r⁴} + \frac{10M⁵}{r⁵} − \frac{88M⁶}{r⁶}⟭⟧.
+\label{dd1}
+\end{align}
+This differential equation can be solved analytically, and the solution can be schematically written as
+\begin{equation}
+	x = r + r_𝗁 \log⟬\frac{r}{r_𝗁} − 1⟭ + ϵ δx(r),
+\label{dd2}
+\end{equation}
+where we set the integration constant to be \(−r_𝗁 \log r_𝗁\).
+The expression for \(δx\) is somewhat lengthy and we omit it for brevity.
+In the limit of general relativity (\(ϵ = 0\)), we recover the usual Schwarzschild formula
+\begin{equation}
+	x = r + 2M \log ⟦\frac{r}{2M} − 1⟧.
+\label{dd3}
+\end{equation}
+
+For \(x\) to be a bona fide tortoise coordinate, we expect that \(x → −∞\) as \(r → r_𝗁\) and that \(x → ∞\) as \(r → ∞\).
+Whether this is the case for all values of \(ϵ\) is not immediately evident.
+Let us first consider the limit of spatial infinity.
+In this limit, an expansion of Eq.~\eqref{dd2} yields:
+\begin{equation}
+	x ≃ r + r_𝗁 ⟬1 + ϵ ⅝ \frac{M}{r_𝗁}⟭ \log r,\quad	\textrm{for }\frac{r}{r_𝗁} ≫ 1.
+\label{dd4}
+\end{equation}
+Because the term in parentheses is \(𝔒(1)\), and because \(r\) grows faster than \(\log r\), we conclude that \(x → ∞\) when \(r → ∞\), as desired.
+
+We now consider the near-horizon limit.
+In this limit, an expansion of Eq.~\eqref{dd2} yields:
+\begin{equation}
+	x	≃ r_𝗁 + r_𝗁 \log(r − r_𝗁) + ϵ r_𝗁 [p₀ + p₁ \log r_𝗁 + p₂ \log (r − r_𝗁)],\quad	\textrm{for }\frac{r}{r_𝗁} ∼ 1,
+\label{dd5}
+\end{equation}
+where \(pᵢ\) (\(i = 1,~2,~3\)) are sextic polynomials in \(M/r\).
+The coefficients in the polynomials are not all positive, and, consequently, we need to look whether \(x → −∞\) as \(r → r_𝗁\) in more detail.
+We first note that the dominant terms in Eq.~\eqref{dd5} for \(r ≈ r_𝗁\) are those proportional to \(\log(r − r_𝗁)\), i.e.,
+\begin{equation}
+	x ≃ r_𝗁(1 + ϵ p₂) \log(r − r_𝗁),
+\label{dd6}
+\end{equation}
+where \(p₂\) is:
+\begin{equation}
+	p₂ = ⅝ \frac{M}{r_𝗁} + \frac54 \frac{M²}{r²_𝗁} + \frac52 \frac{M³}{r³_𝗁} + \frac{5M⁴}{r⁴_𝗁} + \frac{10M⁵}{r⁵_𝗁} − \frac{88M⁶}{r⁶_𝗁}.
+\label{dd7}
+\end{equation}
+In units in which \(M = 1\) and for \(r_𝗁 ≈ 2\) [cf.~Eq.~\eqref{d9}], \(p₂\) has a magnitude of \(𝔒(10^{−1})\).
+Hence, depending on the value of \(ϵ\), \(x\) can approach either \(±∞\) in the limit \(r → r_𝗁\).
+Numerically, we found that \(1 + ϵ p₂\) becomes negative for \(ϵ ≳ 0.59\).
+This value of \(ϵ\) is one order of magnitude larger than the values we considered in the main text.
+Hence, \(x\), as given by Eq.~\eqref{dd2}, has the desired properties of a tortoise coordinate for all practical purposes.
+
+§{Coefficients In The Effective Potential}
+\label{app5}
+
+In this Appendix, we present the coefficients \(v^{(±)}_{iℓ}\) that appear in the EFT corrections \(δV^{(±)}_ℓ\) to the Zerilli and Regge-Wheeler potentials \eqref{d20}.
+The coefficients \(v^{(+)}_{iℓ}\) in the polar-parity potential are
+\begin{align}
+	v^{(+)}_{1ℓ}	&= −5 λ²_ℓ (λ_ℓ + 1),\nonumber\\
+	v^{(+)}_{2ℓ}	&= −5 λ²_ℓ (2 λ_ℓ + 5),\nonumber\\
+	v^{(+)}_{3ℓ}	&= −5 λ_ℓ (4 λ²_ℓ + 10 λ_ℓ + 9),\nonumber\\
+	v^{(+)}_{4ℓ}	&= −5 (8 λ³_ℓ + 20 λ²_ℓ + 18 λ_ℓ + 9),\nonumber\\
+	v^{(+)}_{5ℓ}	&= 10 ⟦−8 λ³_ℓ − 20 λ²_ℓ − 18 λ_ℓ − 288 λ³_ℓ \frac{ℓ² + ℓ − 6}{Λ_ℓ} − 9⟧,\nonumber\\
+	v^{(+)}_{6ℓ}	&= 4 ❴176 λ³_ℓ + 116 λ²_ℓ − 90 λ_ℓ + 54 λ²_ℓ \frac{15 ℓ² (ℓ + 1)² − 336 ℓ (ℓ + 1) + 836}{Λ_ℓ} − 45❵,\nonumber\\
+	v^{(+)}_{7ℓ}	&= 24 ❴88 λ²_ℓ − 30 λ_ℓ + 15 λ_ℓ \frac{147 ℓ² (ℓ + 1)² − 1304 ℓ (ℓ + 1) + 2164}{Λ_ℓ} −15❵,\nonumber\\
+	v^{(+)}_{8ℓ}	&= 144 ❴−5 + 44 λ_ℓ + 3 λ_ℓ \frac{1073 ℓ (ℓ + 1) − 3988}{Λ_ℓ}❵,\nonumber\\
+	v^{(+)}_{9ℓ}	&= 6336 + \frac{778608 ℓ (ℓ + 1) − 1938240}{Λ_ℓ},\nonumber\\
+	v^{(+)}_{10ℓ}	&= \frac{879552}{Λ_ℓ}.
+\label{de1}
+\end{align}
+The coefficients \(v^{(−)}_{iℓ}\) in the axial-parity potential are
+\begin{align}
+	v^{(−)}_{1ℓ}	&= −⅝ ℓ (ℓ + 1),\nonumber\\
+	v^{(−)}_{2ℓ}	&= −\frac54 (ℓ² + ℓ − 3),\nonumber\\
+	v^{(−)}_{3ℓ}	&= −\frac52 (ℓ² + ℓ − 3),\nonumber\\
+	v^{(−)}_{4ℓ}	&= −5 (ℓ² + ℓ − 3),\nonumber\\
+	v^{(−)}_{5ℓ}	&= 1430 ℓ (ℓ + 1) − 8610,\nonumber\\
+	v^{(−)}_{6ℓ}	&= 41460 − 3332 ℓ (ℓ + 1),\nonumber\\
+	v^{(−)}₇	&= −48192.
+\label{de2}
+\end{align}
+
+We recall that \(λ_ℓ\) and \(Λ_ℓ\), appearing in Eqs.~\eqref{de1} and \eqref{de2}, are defined in Eq.~\eqref{d19}.
+
+\begin{thebibliography}{107}
+★{c1}	T. Regge and J.~A. Wheeler, Stability of a Schwarzschild singularity, \href{https://dx.doi.org/10.1103/PhysRev.108.1063}{\emph{Phys. Rev.} \textbf{108}, 1063 (1957)}.
+★{c2}	C.~V. Vishveshwara, Stability of the Schwarzschild metric, \href{https://dx.doi.org/10.1103/PhysRevD.1.2870}{\emph{Phys. Rev. D} \textbf{1}, 2870 (1970)}.
+★{c3}	M. Davis and R. Ruffini, Gravitational radiation in the presence of a Schwarzschild black hole. A boundary value search, \href{https://dx.doi.org/10.1007/BF02771015}{\emph{Lett. Nuovo Cimento} \textbf{2}, 1165 (1971)}.
+★{c4}	M. Davis, R. Ruffini, W.~H. Press, and R.~H. Price, Gravitational radiation from a particle falling radially into a Schwarzschild black hole, \href{https://dx.doi.org/10.1103/PhysRevLett.27.1466}{\emph{Phys. Rev. Lett.} \textbf{27}, 1466 (1971)}.
+★{c5}	M. Davis, R. Ruffini, and J. Tiomno, Pulses of gravitational radiation of a particle falling radially into a Schwarzschild black hole, \href{https://dx.doi.org/10.1103/PhysRevD.5.2932}{\emph{Phys. Rev. D} \textbf{5}, 2932 (1972)}.
+★{c6}	C.~T. Cunningham, R.~H. Price, and V. Moncrief, Radiation from collapsing relativistic stars. I—Linearized odd-parity radiation, \href{https://dx.doi.org/10.1086/156413}{\emph{Astrophys. J.} \textbf{224}, 643 (1978)}.
+★{c7}	C.~T. Cunningham, R.~H. Price, and V. Moncrief, Radiation from collapsing relativistic stars. II. Linearized even parity radiation, \href{https://dx.doi.org/10.1086/157147}{\emph{Astrophys. J.} \textbf{230}, 870 (1979)}.
+★{c8}	S. Chandrasekhar and S.~L. Detweiler, The quasi-normal modes of the Schwarzschild black hole, \href{https://dx.doi.org/10.1098/rspa.1975.0112}{\emph{Proc. R. Soc. A} \textbf{344}, 441 (1975)}.
+★{c9}	F.~J. Zerilli, Effective potential for even-parity Regge-Wheeler gravitational perturbation equations, \href{https://dx.doi.org/10.1103/PhysRevLett.24.737}{\emph{Phys. Rev. Lett.} \textbf{24}, 737 (1970)}.
+★{c10}	F.~J. Zerilli, Gravitational field of a particle falling in a Schwarzschild geometry analyzed in tensor harmonics, \href{https://dx.doi.org/10.1103/PhysRevD.2.2141}{\emph{Phys. Rev. D} \textbf{2}, 2141 (1970)}.
+★{c11}	E.~W. Leaver, Spectral decomposition of the perturbation response of the Schwarzschild geometry, \href{https://dx.doi.org/10.1103/PhysRevD.34.384}{\emph{Phys. Rev. D} \textbf{34}, 384 (1986)}.
+★{c12}	Y. Sun and R.~H. Price, Excitation of quasinormal ringing of a Schwarzschild black hole, \href{https://dx.doi.org/10.1103/PhysRevD.38.1040}{\emph{Phys. Rev. D} \textbf{38}, 1040 (1988)}.
+★{c13}	Y. Sun and R.~H. Price, Excitation of Schwarzschild quasinormal modes by collapse, \href{https://dx.doi.org/10.1103/PhysRevD.41.2492}{\emph{Phys. Rev. D} \textbf{41}, 2492 (1990)}.
+★{c14}	N. Andersson, Excitation of Schwarzschild black hole quasinormal modes, \href{https://dx.doi.org/10.1103/PhysRevD.51.353}{\emph{Phys. Rev. D} \textbf{51}, 353 (1995)}.
+★{c15}	H.-P. Nollert and R.~H. Price, Quantifying excitations of quasinormal mode systems, \href{https://dx.doi.org/10.1063/1.532698}{\emph{J. Math. Phys. (N.Y.)} \textbf{40}, 980 (1999)}.
+★{c16}	K. Glampedakis and N. Andersson, Late time dynamics of rapidly rotating black holes, \href{https://dx.doi.org/10.1103/PhysRevD.64.104021}{\emph{Phys. Rev. D} \textbf{64}, 104021 (2001)}.
+★{c17}	E. Berti and V. Cardoso, Quasinormal ringing of Kerr black holes. I. The excitation factors, \href{https://dx.doi.org/10.1103/PhysRevD.74.104020}{\emph{Phys. Rev. D} \textbf{74}, 104020 (2006)}.
+★{c18}	Z. Zhang, E. Berti, and V. Cardoso, Quasinormal ringing of Kerr black holes. II. Excitation by particles falling radially with arbitrary energy, \href{https://dx.doi.org/10.1103/PhysRevD.88.044018}{\emph{Phys. Rev. D} \textbf{88}, 044018 (2013)}.
+★{c19}	R.~H. Price, Nonspherical perturbations of relativistic gravitational collapse. 1. Scalar and gravitational perturbations, \href{https://dx.doi.org/10.1103/PhysRevD.5.2419}{\emph{Phys. Rev. D} \textbf{5}, 2419 (1972)}.
+★{c20}	E.~W. Leaver, An Analytic representation for the quasi normal modes of Kerr black holes, \href{https://dx.doi.org/10.1098/rspa.1985.0119}{\emph{Proc. R. Soc. A} \textbf{402}, 285 (1985)}.
+★{c21}	F. Pretorius, Evolution of binary black hole spacetimes, \href{https://dx.doi.org/10.1103/PhysRevLett.95.121101}{\emph{Phys. Rev. Lett.} \textbf{95}, 121101 (2005)}.
+★{c22}	M. Campanelli, C.~O. Lousto, P. Marronetti, and Y. Zlochower, Accurate evolutions of orbiting black-hole binaries without excision, \href{https://dx.doi.org/10.1103/PhysRevLett.96.111101}{\emph{Phys. Rev. Lett.} \textbf{96}, 111101 (2006)}.
+★{c23}	J.~G. Baker, J. Centrella, D.-I. Choi, M. Koppitz, and J. van Meter, Gravitational wave extraction from an inspiraling configuration of merging black holes, \href{https://dx.doi.org/10.1103/PhysRevLett.96.111102}{\emph{Phys. Rev. Lett.} \textbf{96}, 111102 (2006)}.
+★{c24}	A. Buonanno, G.~B. Cook, and F. Pretorius, Inspiral, merger and ring-down of equal-mass black-hole binaries, \href{https://dx.doi.org/10.1103/PhysRevD.75.124018}{\emph{Phys. Rev. D} \textbf{75}, 124018 (2007)}.
+★{c25}	S.~L. Detweiler, Black holes and gravitational waves. III. The resonant frequencies of rotating holes, \href{https://dx.doi.org/10.1086/158109}{\emph{Astrophys. J.} \textbf{239}, 292 (1980)}.
+★{c26}	O. Dreyer, B.~J. Kelly, B. Krishnan, L.~S. Finn, D. Garrison, and R. Lopez-Aleman, Black hole spectroscopy: Testing general relativity through gravitational wave observations, \href{https://dx.doi.org/10.1088/0264-9381/21/4/003}{\emph{Classical Quantum Gravity} \textbf{21}, 787 (2004)}.
+★{c27}	E. Berti, V. Cardoso, and C.~M. Will, On gravitational-wave spectroscopy of massive black holes with the space interferometer LISA, \href{https://dx.doi.org/10.1103/PhysRevD.73.064030}{\emph{Phys. Rev. D} \textbf{73}, 064030 (2006)}.
+★{c28}	B.~P. Abbott \textit{et al.} (LIGO Scientific and Virgo Collaborations), Observation of gravitational waves from a binary black hole merger, \href{https://dx.doi.org/10.1103/PhysRevLett.116.061102}{\emph{Phys. Rev. Lett.} \textbf{116}, 061102 (2016)}.
+★{c29}	B.~P. Abbott \textit{et al.} (LIGO Scientific and Virgo Collaborations), Properties of the binary black hole merger GW150914, \href{https://dx.doi.org/10.1103/PhysRevLett.116.241102}{\emph{Phys. Rev. Lett.} \textbf{116}, 241102 (2016)}.
+★{c30}	B.~P. Abbott \textit{et al.} (LIGO Scientific and Virgo Collaborations), Tests of general relativity with GW150914, \href{https://dx.doi.org/10.1103/PhysRevLett.116.221101}{\emph{Phys. Rev. Lett.} \textbf{116}, 221101 (2016)}; \href{https://dx.doi.org/10.1103/PhysRevLett.121.129902}{\textbf{121}, 129902(E) (2018)}.
+★{c31}	S. Endlich, V. Gorbenko, J. Huang, and L. Senatore, An effective formalism for testing extensions to general relativity with gravitational waves, \href{https://dx.doi.org/10.1007/JHEP09(2017)122}{\emph{J. High Energy Phys.} 09 (\textbf{2017}) 122}.
+★{c32}	V. Cardoso, M. Kimura, A. Maselli, and L. Senatore, Black holes in an effective field theory extension of general relativity, \href{https://dx.doi.org/10.1103/PhysRevLett.121.251105}{\emph{Phys. Rev. Lett.} \textbf{121}, 251105 (2018)}; \href{https://dx.doi.org/10.1103/PhysRevLett.131.109903}{\textbf{131}, 109903(E) (2023)}.
+★{c33}	C. de Rham, J. Francfort, and J. Zhang, Black hole gravitational waves in the effective field theory of gravity, \href{https://dx.doi.org/10.1103/PhysRevD.102.024079}{\emph{Phys. Rev. D} \textbf{102}, 024079 (2020)}.
+★{c34}	P.~A. Cano, K. Fransen, T. Hertog, and S. Maenaut, Gravitational ringing of rotating black holes in higher-derivative gravity, \href{https://dx.doi.org/10.1103/PhysRevD.105.024064}{\emph{Phys. Rev. D} \textbf{105}, 024064 (2022)}.
+★{c35}	P.~A. Cano, K. Fransen, T. Hertog, and S. Maenaut, Universal Teukolsky equations and black hole perturbations in higher-derivative gravity, \href{https://dx.doi.org/10.1103/PhysRevD.108.024040}{\emph{Phys. Rev. D} \textbf{108}, 024040 (2023)}.
+★{c36}	P.~A. Cano, K. Fransen, T. Hertog, and S. Maenaut, Quasinormal modes of rotating black holes in higher-derivative gravity, \href{https://dx.doi.org/10.1103/PhysRevD.108.124032}{\emph{Phys. Rev. D} \textbf{108}, 124032 (2023)}.
+★{c37}	K. Glampedakis and N. Andersson, Quick and dirty methods for studying black hole resonances, \href{https://dx.doi.org/10.1088/0264-9381/20/15/312}{\emph{Classical Quantum Gravity} \textbf{20}, 3441 (2003)}.
+★{c38}	P.~A. Cano and A. Ruipérez, Leading higher-derivative corrections to Kerr geometry, \href{https://dx.doi.org/10.1007/JHEP05(2019)189}{\emph{J. High Energy Phys.} 05 (\textbf{2019}) 189}; \href{https://dx.doi.org/10.1007/JHEP03(2020)187}{03 (\textbf{2020}) 187}.
+★{c39}	G. Goon, Heavy fields and gravity, \href{https://dx.doi.org/10.1007/JHEP01(2017)045}{\emph{J. High Energy Phys.} 01 (\textbf{2017}) 045}; \href{https://dx.doi.org/10.1007/JHEP03(2017)161}{03 (\textbf{2017}) 161(E)}.
+★{c40}	S. Caron-Huot, Y.-Z. Li, J. Parra-Martinez, and D. Simmons-Duffin, Causality constraints on corrections to Einstein gravity, \href{https://dx.doi.org/10.1007/JHEP05(2023)122}{\emph{J. High Energy Phys.} 05 (\textbf{2023}) 122}.
+★{c41}	G.~T. Horowitz, M. Kolanowski, G.~N. Remmen, and J.~E. Santos, Extremal Kerr black holes as amplifiers of new physics, \href{https://dx.doi.org/10.1103/PhysRevLett.131.091402}{\emph{Phys. Rev. Lett.} \textbf{131}, 091402 (2023)}.
+★{c42}	N. Sennett, R. Brito, A. Buonanno, V. Gorbenko, and L. Senatore, Gravitational-wave constraints on an effective field-theory extension of general relativity, \href{https://dx.doi.org/10.1103/PhysRevD.102.044056}{\emph{Phys. Rev. D} \textbf{102}, 044056 (2020)}.
+★{c43}	M. Accettulli Huber, A. Brandhuber, S. De Angelis, and G. Travaglini, From amplitudes to gravitational radiation with cubic interactions and tidal effects, \href{https://dx.doi.org/10.1103/PhysRevD.103.045015}{\emph{Phys. Rev. D} \textbf{103}, 045015 (2021)}.
+★{c44}	H.~O. Silva, A. Ghosh, and A. Buonanno, Black-hole ringdown as a probe of higher-curvature gravity theories, \href{https://dx.doi.org/10.1103/PhysRevD.107.044030}{\emph{Phys. Rev. D} \textbf{107}, 044030 (2023)}.
+★{c45}	P.~A. Cano, B. Ganchev, D.~R. Mayerson, and A. Ruipérez, Black hole multipoles in higher-derivative gravity, \href{https://dx.doi.org/10.1007/JHEP12(2022)120}{\emph{J. High Energy Phys.} 12 (\textbf{2022}) 120}.
+★{c46}	R. Cayuso, P. Figueras, T. França, and L. Lehner, Self-consistent modeling of gravitational theories beyond general relativity, \href{https://dx.doi.org/10.1103/PhysRevLett.131.111403}{\emph{Phys. Rev. Lett.} \textbf{131}, 111403 (2023)}.
+★{c47}	S. Melville, Causality and quasi-normal modes in the GREFT, \href{http://arxiv.org/abs/2401.05524}{arXiv:2401.05524}.
+★{c48}	E. Newman and R. Penrose, An approach to gravitational radiation by a method of spin coefficients, \href{https://dx.doi.org/10.1063/1.1724257}{\emph{J. Math. Phys. (N.Y.)} \textbf{3}, 566 (1962)}.
+★{c49}	R.~P. Geroch, A. Held, and R. Penrose, A space-time calculus based on pairs of null directions, \href{https://dx.doi.org/10.1063/1.1666410}{\emph{J. Math. Phys. (N.Y.)} \textbf{14}, 874 (1973)}.
+★{c50}	A. Hussain and A. Zimmerman, Approach to computing spectral shifts for black holes beyond Kerr, \href{https://dx.doi.org/10.1103/PhysRevD.106.104018}{\emph{Phys. Rev. D} \textbf{106}, 104018 (2022)}.
+★{c51}	D. Li, P. Wagle, Y. Chen, and N. Yunes, Perturbations of spinning black holes beyond general relativity: Modified Teukolsky equation, \href{https://dx.doi.org/10.1103/PhysRevX.13.021029}{\emph{Phys. Rev. X} \textbf{13}, 021029 (2023)}.
+★{c52}	V. Moncrief, Gravitational perturbations of spherically symmetric systems. I. The exterior problem., \href{https://dx.doi.org/10.1016/0003-4916(74)90173-0}{\emph{Ann. Phys. (N.Y.)} \textbf{88}, 323 (1974)}.
+★{c53}	S. Chandrasekhar, On one-dimensional potential barriers having equal reflexion and transmission coefficients, \href{https://dx.doi.org/10.1098/rspa.1980.0008}{\emph{Proc. R. Soc. A} \textbf{369}, 425 (1980)}.
+★{c54}	S. Chandrasekhar, On the potential barriers surrounding the Schwarzschild black-hole, in \textit{Spacetime and Geometry: The Alfred Schild Lectures} (University of Texas Press, Austin, 1982), pp.~120–146.
+★{c55}	R.~M. Miura, C.~S. Gardner, and M.~D. Kruskal, Korteweg-de Vries equation and generalizations. II. Existence of conservation laws and constants of motion, \href{https://dx.doi.org/10.1063/1.1664701}{\emph{J. Math. Phys. (N.Y.)} \textbf{9}, 1204 (1968)}.
+★{c56}	K. Glampedakis, A.~D. Johnson, and D. Kennefick, Darboux transformation in black hole perturbation theory, \href{https://dx.doi.org/10.1103/PhysRevD.96.024036}{\emph{Phys. Rev. D} \textbf{96}, 024036 (2017)}.
+★{c57}	M. Lenzi and C.~F. Sopuerta, Darboux covariance: A hidden symmetry of perturbed Schwarzschild black holes, \href{https://dx.doi.org/10.1103/PhysRevD.104.124068}{\emph{Phys. Rev. D} \textbf{104}, 124068 (2021)}.
+★{c58}	C. de Rham and A.~J. Tolley, Causality in curved spacetimes: The speed of light and gravity, \href{https://dx.doi.org/10.1103/PhysRevD.102.084048}{\emph{Phys. Rev. D} \textbf{102}, 084048 (2020)}.
+★{c59}	V. Cardoso, M. Kimura, A. Maselli, E. Berti, C.~F.~B. Macedo, and R. McManus, Parametrized black hole quasinormal ringdown: Decoupled equations for nonrotating black holes, \href{https://dx.doi.org/10.1103/PhysRevD.99.104077}{\emph{Phys. Rev. D} \textbf{99}, 104077 (2019)}.
+★{c60}	N. Andersson, Complex angular momenta and the black hole glory, \href{https://dx.doi.org/10.1088/0264-9381/11/12/014}{\emph{Classical Quantum Gravity} \textbf{11}, 3003 (1994)}.
+★{c61}	N. Andersson and K.~E. Thylwe, Complex angular momentum approach to black hole scattering, \href{https://dx.doi.org/10.1088/0264-9381/11/12/013}{\emph{Classical Quantum Gravity} \textbf{11}, 2991 (1994)}.
+★{c62}	Y. Decanini, A. Folacci, and B. Jensen, Complex angular momentum in black hole physics and the quasinormal modes, \href{https://dx.doi.org/10.1103/PhysRevD.67.124017}{\emph{Phys. Rev. D} \textbf{67}, 124017 (2003)}.
+★{c63}	N. Andersson and S. Linnæus, Quasinormal modes of a Schwarzschild black hole: Improved phase-integral treatment, \href{https://dx.doi.org/10.1103/PhysRevD.46.4179}{\emph{Phys. Rev. D} \textbf{46}, 4179 (1992)}.
+★{c64}	D.~E. Muller, A method for solving algebraic equations using an automatic computer, \href{https://dx.doi.org/10.2307/2001916}{\emph{Math. Tables Aids Comput.} \textbf{10}, 208 (1956)}.
+★{c65}	K. Ahnert and M. Mulansky, Odeint—solving ordinary differential equations in C++, \href{https://dx.doi.org/10.1063/1.3637934}{\emph{AIP Conf. Proc.} \textbf{1389}, 1586 (2011)}.
+★{c66}	Boost C++ Libraries, (\href{https://www.boost.org/}{https://www.boost.org}).
+★{c67}	W.~H. Press, S.~A. Teukolsky, W.~T. Vetterling, and B.~P. Flannery, \textit{Numerical Recipes 3rd Edition: The Art of Scientific Computing}, 3rd~ed. (Cambridge University Press, Cambridge, England, 2007).
+★{c68}	P.~M. Morse and H. Feshbach, \textit{Methods of Theoretical Physics}, International Series in Pure and Applied Physics (McGraw-Hill, New York, 1953).
+★{c69}	N. Andersson, On the asymptotic distribution of quasinormal-mode frequencies for Schwarzschild black holes, \href{https://dx.doi.org/10.1088/0264-9381/10/6/001}{\emph{Classical Quantum Gravity} \textbf{10}, L61 (1993)}.
+★{c70}	L.~C. Stein, qnm: A Python package for calculating Kerr quasinormal modes, separation constants, and spherical-spheroidal mixing coefficients, \href{https://dx.doi.org/10.21105/joss.01683}{\emph{J. Open Source Softwaare} \textbf{4}, 1683 (2019)}.
+★{c71}	G.~B. Cook and M. Zalutskiy, Gravitational perturbations of the Kerr geometry: High-accuracy study, \href{https://dx.doi.org/10.1103/PhysRevD.90.124021}{\emph{Phys. Rev. D} \textbf{90}, 124021 (2014)}.
+★{c72}	M. Maggiore, The physical interpretation of the spectrum of black hole quasinormal modes, \href{https://dx.doi.org/10.1103/PhysRevLett.100.141301}{\emph{Phys. Rev. Lett.} \textbf{100}, 141301 (2008)}.
+★{c73}	C.~Y.~R. Chen, C. de Rham, A. Margalit, and A.~J. Tolley, A cautionary case of casual causality, \href{https://dx.doi.org/10.1007/JHEP03(2022)025}{\emph{J. High Energy Phys.} 03 (\textbf{2022}) 025}.
+★{c74}	C. Cohen-Tannoudji, B. Diu, and F. Laloë, \textit{Quantum Mechanics} (Wiley-VCH, Wienheim, 1986), Vol.~\textbf{2}.
+★{c75}	K. Ioka and H. Nakano, Second and higher-order quasi-normal modes in binary black hole mergers, \href{https://dx.doi.org/10.1103/PhysRevD.76.061503}{\emph{Phys. Rev. D} \textbf{76}, 061503 (2007)}.
+★{c76}	H. Nakano and K. Ioka, Second order quasi-normal mode of the Schwarzschild black hole, \href{https://dx.doi.org/10.1103/PhysRevD.76.084007}{\emph{Phys. Rev. D} \textbf{76}, 084007 (2007)}.
+★{c77}	E. Pazos, D. Brizuela, J.~M. Martin-Garcia, and M. Tiglio, Mode coupling of Schwarzschild perturbations: Ringdown frequencies, \href{https://dx.doi.org/10.1103/PhysRevD.82.104028}{\emph{Phys. Rev. D} \textbf{82}, 104028 (2010)}.
+★{c78}	L. London, D. Shoemaker, and J. Healy, Modeling ringdown: Beyond the fundamental quasinormal modes, \href{https://dx.doi.org/10.1103/PhysRevD.90.124032}{\emph{Phys. Rev. D} \textbf{90}, 124032 (2014)}; \href{https://dx.doi.org/10.1103/PhysRevD.94.069902}{\textbf{94}, 069902(E) (2016)}.
+★{c79}	N. Loutrel, J.~L. Ripley, E. Giorgi, and F. Pretorius, Second order perturbations of Kerr black holes: Reconstruction of the metric, \href{https://dx.doi.org/10.1103/PhysRevD.103.104017}{\emph{Phys. Rev. D} \textbf{103}, 104017 (2021)}.
+★{c80}	J.~L. Ripley, N. Loutrel, E. Giorgi, and F. Pretorius, Numerical computation of second order vacuum perturbations of Kerr black holes, \href{https://dx.doi.org/10.1103/PhysRevD.103.104018}{\emph{Phys. Rev. D} \textbf{103}, 104018 (2021)}.
+★{c81}	M.~H.-Y. Cheung \textit{et al.}, Nonlinear effects in black hole ringdown, \href{https://dx.doi.org/10.1103/PhysRevLett.130.081401}{\emph{Phys. Rev. Lett.} \textbf{130}, 081401 (2023)}.
+★{c82}	K. Mitman \textit{et al.}, Nonlinearities in black hole ringdowns, \href{https://dx.doi.org/10.1103/PhysRevLett.130.081402}{\emph{Phys. Rev. Lett.} \textbf{130}, 081402 (2023)}.
+★{c83}	B. Bucciotti, A. Kuntz, F. Serra, and E. Trincherini, Nonlinear quasi-normal modes: Uniform approximation, \href{https://dx.doi.org/10.1007/JHEP12(2023)048}{\emph{J. High Energy Phys.} 12 (\textbf{2023}) 048}.
+★{c84}	H.-P. Nollert, Quasinormal modes of Schwarzschild black holes: The determination of quasinormal frequencies with very large imaginary parts, \href{https://dx.doi.org/10.1103/PhysRevD.47.5253}{\emph{Phys. Rev. D} \textbf{47}, 5253 (1993)}.
+★{c85}	L. Motl, An analytical computation of asymptotic Schwarzschild quasinormal frequencies, \href{https://dx.doi.org/10.4310/ATMP.2002.v6.n6.a3}{\emph{Adv. Theor. Math. Phys.} \textbf{6}, 1135 (2003)}.
+★{c86}	L. Motl and A. Neitzke, Asymptotic black hole quasinormal frequencies, \href{https://dx.doi.org/10.4310/ATMP.2003.v7.n2.a4}{\emph{Adv. Theor. Math. Phys.} \textbf{7}, 307 (2003)}.
+★{c87}	A. Maassen van den Brink, WKB analysis of the Regge-Wheeler equation down in the frequency plane, \href{https://dx.doi.org/10.1063/1.1626805}{\emph{J. Math. Phys. (N.Y.)} \textbf{45}, 327 (2004)}.
+★{c88}	N. Andersson and C.~J. Howls, The asymptotic quasinormal mode spectrum of nonrotating black holes, \href{https://dx.doi.org/10.1088/0264-9381/21/6/021}{\emph{Classical Quantum Gravity} \textbf{21}, 1623 (2004)}.
+★{c89}	S. Mano, H. Suzuki, and E. Takasugi, Analytic solutions of the Regge-Wheeler equation and the post-Minkowskian expansion, \href{https://dx.doi.org/10.1143/PTP.96.549}{\emph{Prog. Theor. Phys.} \textbf{96}, 549 (1996)}.
+★{c90}	S. Mano, H. Suzuki, and E. Takasugi, Analytic solutions of the Teukolsky equation and their low frequency expansions, \href{https://dx.doi.org/10.1143/PTP.95.1079}{\emph{Prog. Theor. Phys.} \textbf{95}, 1079 (1996)}.
+★{c91}	R. Fujita and H. Tagoshi, New numerical methods to evaluate homogeneous solutions of the Teukolsky equation, \href{https://dx.doi.org/10.1143/PTP.112.415}{\emph{Prog. Theor. Phys.} \textbf{112}, 415 (2004)}.
+★{c92}	N. Andersson, Evolving test fields in a black hole geometry, \href{https://dx.doi.org/10.1103/PhysRevD.55.468}{\emph{Phys. Rev. D} \textbf{55}, 468 (1997)}.
+★{c93}	H.~O. Silva, G. Tambalo, K. Glampedakis, and K. Yagi, Gravitational radiation from a particle plunging into a Schwarzschild black hole: Frequency-domain and semirelativistic analyses, \href{https://dx.doi.org/10.1103/PhysRevD.109.024036}{\emph{Phys. Rev. D} \textbf{109}, 024036 (2024)}.
+★{c94}	A. Le Tiec and L. Blanchet, The close-limit approximation for black hole binaries with post-Newtonian initial conditions, \href{https://dx.doi.org/10.1088/0264-9381/27/4/045008}{\emph{Classical Quantum Gravity} \textbf{27}, 045008 (2010)}.
+★{c95}	S. Hirano, M. Kimura, M. Yamaguchi, and J. Zhang, Parametrized black hole quasinormal ringdown formalism for higher overtones, \href{http://arxiv.org/abs/2404.09672}{arXiv:2404.09672}.
+★{c96}	J.~L. Jaramillo, R. Panosso Macedo, and L. Al Sheikh, Pseudospectrum and black hole quasinormal mode instability, \href{https://dx.doi.org/10.1103/PhysRevX.11.031003}{\emph{Phys. Rev. X} \textbf{11}, 031003 (2021)}.
+★{c97}	J.~M. Aguirregabiria and C.~V. Vishveshwara, Scattering by black holes: A simulated potential approach, \href{https://dx.doi.org/10.1016/0375-9601(95)00937-X}{\emph{Phys. Lett. A} \textbf{210}, 251 (1996)}.
+★{c98}	H.-P. Nollert, About the significance of quasinormal modes of black holes, \href{https://dx.doi.org/10.1103/PhysRevD.53.4397}{\emph{Phys. Rev. D} \textbf{53}, 4397 (1996)}.
+★{c99}	H.~O. Silva, G. Tambalo, K. Glampedakis, K. Yagi, and J. Steinhoff (to be published).
+★{c100}	D. Brizuela, J.~M. Martin-Garcia, and G.~A. Mena Marugan, xPert: Computer algebra for metric perturbation theory, \href{https://dx.doi.org/10.1007/s10714-009-0773-2}{\emph{Gen. Relativ. Gravit.} \textbf{41}, 2415 (2009)}.
+★{c101}	J.~M. Martin-Garcia, R. Portugal, and L.~R.~U. Manssur, The Invar Tensor Package, \href{https://dx.doi.org/10.1016/j.cpc.2007.05.015}{\emph{Comput. Phys. Commun.} \textbf{177}, 640 (2007)}.
+★{c102}	J.~M. Martin-Garcia, D. Yllanes, and R. Portugal, The Invar tensor package: Differential invariants of Riemann, \href{https://dx.doi.org/10.1016/j.cpc.2008.04.018}{\emph{Comput. Phys. Commun.} \textbf{179}, 586 (2008)}.
+★{c103}	J.~M. Martin-Garcia, xPerm: Fast index canonicalization for tensor computer algebra, \href{https://dx.doi.org/10.1016/j.cpc.2008.05.009}{\emph{Comput. Phys. Commun.} \textbf{179}, 597 (2008)}.
+★{c104}	xAct: Efficient tensor computer algebra for the Wolfram Language, \href{http://www.xact.es/}{http://www.xact.es/}.
+★{c105}	Black Hole Perturbation Toolkit (\href{http://bhptoolkit.org/}{bhptoolkit.org}).
+★{c106}	H. Stephani, D. Kramer, M. MacCallum, C. Hoenselaers, and E. Herlt, \textit{Exact Solutions of Einstein’s Field Equations} (Cambridge University Press, Cambridge, England, 2003).
+★{c107}	M. Campanelli, C.~O. Lousto, and Y. Zlochower, Algebraic classification of numerical spacetimes and black-hole-binary remnants, \href{https://dx.doi.org/10.1103/PhysRevD.79.084012}{\emph{Phys. Rev. D} \textbf{79}, 084012 (2009)}.
+\end{thebibliography}
+
+%% Published by the American Physical Society under the terms of the \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International} license.
+%% Further distribution of this work must maintain attribution to the author(s) and the published article’s title, journal citation, and DOI.
+%% Open access publication funded by the Max Planck Society.
+\end{document}

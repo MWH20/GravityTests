@@ -1,0 +1,53 @@
+\begin{figure}[t] \label{fig:tidal-graphs2}
+\centering
+\usetikzlibrary{arrows.meta}
+\usetikzlibrary{ decorations.markings}
+\usetikzlibrary {angles,quotes}
+\begin{tikzpicture}[
+    baseline={(current bounding box.center)},
+    scale=1,
+    >=Stealth,
+    decoration={markings, mark=at position 0.5 with {\arrow{Stealth}}}
+    ]
+
+    % \draw[step=.5cm,gray,very thin] (-2.5,-2.5) grid (2.5,2.5);
+    \coordinate (x_plus_inf) at (2.,0.75);
+    \coordinate (x_match) at (0.5,0);
+    \coordinate (x_minus_inf) at (-1.,-1.5);
+
+    % \draw[NavyBlue] (1.5,1.5) -- (1.5,2);
+    % \draw[NavyBlue] (1.5,1.5) -- (2,1.5);
+    \draw[NavyBlue] (2,1.5) -- (2,2);
+    \draw[NavyBlue] (2,1.5) -- (2.5,1.5);
+    \coordinate [label=center:$\textcolor{NavyBlue}{x}$] (A) at (2.25, 1.75);
+
+    \coordinate (A) at (2,0);
+    \coordinate (B) at (x_match);
+    \coordinate (C) at (x_plus_inf);
+     \draw (A) -- (B) -- (C)
+        pic [->,draw=gray, line width=0.2mm, angle radius=14mm,
+            "${\textcolor{gray}{\beta_1}}$", angle eccentricity=1.2] {angle = A--B--C};
+
+    \coordinate (A) at (-1,0);
+    \coordinate (B) at (x_match);
+    \coordinate (C) at (x_minus_inf);
+     \draw (A) -- (B) -- (C)
+        pic [->, draw=gray, line width=0.2mm, angle radius=10mm,
+        "${\textcolor{gray}{\beta_2}}$", angle eccentricity=1.25] {angle = A--B--C};
+
+    \draw[-,line width=0.2mm,postaction={decorate},Maroon] (x_match) -- (x_plus_inf);
+    \draw[-,line width=0.2mm,postaction={decorate},Maroon] (x_minus_inf) -- (x_match);
+
+    \draw[->,line width=0.2mm] (-1.75,0) -- (2.5,0);
+    \draw[->,line width=0.2mm] (0,-1.75) -- (0,2);
+
+    \node [fill=Maroon, draw=White, inner sep=1.5pt, circle, label=-45:$x_{\textrm{m}}$] at (x_match) {};
+    \node [label=$\mathscr{C}$] at (x_minus_inf) {};
+
+\end{tikzpicture}
+\caption{The integration path $\mathscr{C}$ in the complex $x$-plane used for the calculation
+of the quasinormal modes. The value of $\beta_{1,2}$ is the chosen based on the asymptotic
+behavior of $Q$ as $x \to \pm \infty$. In our problem, $\beta_{1,2} = - \arg \omega$. However, the
+method can be applied to other situations where this is not the case, such as of perturbations of the Kerr black hole~\cite{Glampedakis:2003dn}.}
+\label{fig:int_cont}
+\end{figure}
